@@ -11,66 +11,66 @@ _aliases:_ `cons`
 `a1 = a2 : any`  
 Constructs a pair from _a1_ and _a2_.
 
-### `&` _a1_ _a2_ -> bool  
+### `&` _a1_ _a2_ -> _bool_  
 _opdata:_ `2, infix`  
 _aliases:_ `and`    
 `a1 = a2 : bool`  
 Logical and.
 
-### `||` _a1_ _a2_ -> bool  
+### `||` _a1_ _a2_ -> _bool_  
 _opdata:_ `2, infix`  
 _aliases:_ `or`    
 `a1 = a2 : bool`  
 Logical or.
 
-### `xor` _a1_ _a2_ -> bool  
+### `xor` _a1_ _a2_ -> _bool_  
 _opdata:_ `2, infix`      
 `a1 = a2 : bool`  
 Logical xor.
 
-### `$` _a1_ _a2_ -> string  
+### `$` _a1_ _a2_ -> _string_  
 _opdata:_ `2, infix` 
 _aliases:_ `cat`         
 `a1 = a2 : any`  
 String concatenation. Implicitly coerces both arguments into strings before appending.
 
-### `>` _a1_ _a2_ -> bool   
+### `>` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
 _aliases:_ `gt`         
 `a1 = a2 : int | float`  
 Greater than.
 
-### `<` _a1_ _a2_ -> bool   
+### `<` _a1_ _a2_ -> _bool_    
 _opdata:_ `3, infix`  
 _aliases:_ `lt`         
 `a1 = a2 : int | float`  
 Less than.
 
-### `>=` _a1_ _a2_ -> bool   
+### `>=` _a1_ _a2_ -> _bool_   
 _opdata:_ `3, infix`  
 _aliases:_ `ge`         
 `a1 = a2 : int | float`  
 Greater than or equal to.
 
-### `<=` _a1_ _a2_ -> bool   
+### `<=` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
 _aliases:_ `le`         
 `a1 = a2 : int | float`  
 Less than or equal to.
 
-### `=` _a1_ _a2_ -> bool   
+### `=` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
 _aliases:_ `equal, equals`         
 `a1 = a2 : int | float`  
 Number equality.
 
-### `!=` _a1_ _a2_ -> bool   
+### `!=` _a1_ _a2_ -> _bool_   
 _opdata:_ `3, infix`  
 _aliases:_ `not_equal, neq`         
 `a1 = a2 : int | float`  
 Number inequality.
 
-### `==` _a1_ _a2_ -> bool   
+### `==` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
 _aliases:_ `eqq`         
 `a1 = a2 : any`  
@@ -78,7 +78,7 @@ General equality.
 This operator will work for all language constructs,
 not just numbers.
 
-### `!==` _a1_ _a2_ -> bool   
+### `!==` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
 _aliases:_ `neqq`         
 `a1 = a2 : any`   

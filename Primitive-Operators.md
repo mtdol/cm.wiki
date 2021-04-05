@@ -29,7 +29,7 @@ _opdata:_ `2, infix`
 Logical xor.
 
 ### `$` _a1_ _a2_ -> _string_  
-_opdata:_ `2, infix` 
+_opdata:_ `2, infix`  
 _aliases:_ `cat`         
 `a1 = a2 : any`  
 String concatenation. Implicitly coerces both arguments into strings before appending.

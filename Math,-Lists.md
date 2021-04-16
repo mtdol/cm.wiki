@@ -148,3 +148,40 @@ Takes a list and flattens all sublists into a single list.
 > {: flatten | {list {list}|{list 2|{list 3|4}}}}
 (2, 3, 4;)
 ```    
+
+### `foldl` _f_ _acc_ _vs_ -> _list_  
+`f : (any, any -> any), acc : any, vs : list`  
+Applies each _v_ in _vs_ to _f_ in order left to right, taking the result of `{: f | v | acc}`  
+as the next value of _acc_.    
+```
+> {: foldl | lambda elem, acc := acc - elem | 0 | {list 1|2|3}}
+-6
+> {: foldl | lambda elem, acc := elem + 1, acc | () | {list 1|2|3}}
+(4, 3, 2;)
+```    
+
+### `foldr` _f_ _acc_ _vs_ -> _list_  
+`f : (any, any -> any), acc : any, vs : list`  
+Similar to `foldl` except the elements in _vs_ are taken from right to left.   
+```
+> {: foldr | lambda elem, acc := acc - elem | 0 | {list 1|2|3}}
+-6
+> {: foldr | lambda elem, acc := elem + 1, acc | () | {list 1|2|3}}
+(2, 3, 4;)
+```    
+
+### `ormap` _f_ _vs_ -> _bool_  
+`f : (any -> bool), vs : list`  
+Returns `f:v1 or f:v2 or ...`     
+```
+> {: ormap | odd? | {list 2|3}}
+true
+```    
+
+### `andmap` _f_ _vs_ -> _bool_  
+`f : (any -> bool), vs : list`  
+Returns `f:v1 and f:v2 and ...`     
+```
+> {: andmap | odd? | {list 2|3}}
+false
+```    

@@ -209,3 +209,10 @@ Yields `true` if _a1_ is void, else `false`.
 _opdata:_ `7, prefix`  
 `a1 : any`  
 Yields `true` if _a1_ is an eof, else `false`.  
+
+## Misc
+
+### `length` _v_ -> _int_  
+_opdata:_ `7, prefix`  
+`v : string | list`  
+Returns the length of v.  

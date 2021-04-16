@@ -55,6 +55,10 @@ _a1_ = 1.
 `a1 : int | float`  
 _a1_ > 0.  
 
+### `neg?` _a1_ -> _bool_  
+`a1 : int | float`  
+_a1_ < 0.  
+
 ### `even?` _a1_ -> _bool_  
 `a1 : int`  
 _a1_ % 2 = 0.  
@@ -90,3 +94,7 @@ Converts _a1_ to string.
 ### `car` _a1_ -> _any_  
 `a1 : pair`  
 Gets the `head` of _a1_.  
+
+### `cdr` _a1_ -> _any_  
+`a1 : pair`  
+Gets the `tail` of _a1_.  

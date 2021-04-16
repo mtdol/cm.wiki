@@ -8,4 +8,6 @@ Welcome to the cm wiki!
 
 [IO/System](https://github.com/mtdol/cm/wiki/IO-System)
 
+[Hashes](https://github.com/mtdol/cm/wiki/Hashes)
+
 [Standard Library](https://github.com/mtdol/cm/wiki/Standard-Library)

@@ -221,3 +221,31 @@ true
 > {: member? | 4 | {list 2|3}}
 false
 ```    
+
+### `remove` _elem_ _vs_ -> _list_  
+`elem : any, vs : list`  
+Removes all instances of _elem_ from _vs_.  
+```
+> {: remove | 2 | {list 2|3}}
+(3;)
+> {: remove | 2 | {list 2|3|2}}
+(3;)
+> {: remove | 4 | {list 2|3}}
+(2, 3;)
+```    
+
+### `build_list_range` _n1_ _n2_ _f_ -> _list_  
+`n1 : int, n2 : int, f : (int -> any)`  
+Builds a list by applying each element in `[n1 n2)` onto _f_.  
+```
+> {: build_list_range | 2 | 5 | odd?}
+(false, true, false;)
+```    
+
+### `build_list` _n_ _f_ -> _list_  
+`n1 : int, f : (int -> any)`  
+Builds a list by applying each element in `[0 n)` onto _f_.  
+```
+> {: build_list | 5 | odd?}
+(false, true, false, true, false;)
+```    

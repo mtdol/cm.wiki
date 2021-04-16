@@ -1,4 +1,4 @@
-## std.cm -> Macros
+# std.cm -> Macros
 ### `empty{}` `{}`  
 Empty macro, yields nothing.
 ```

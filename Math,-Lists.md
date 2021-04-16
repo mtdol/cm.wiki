@@ -11,90 +11,104 @@ lambda types {number} x := pos?:x.
 
 ## Basics
 
-### `number?` _a1_ -> _bool_  
-`a1 : any`  
-Returns `true` if _a1_ is an int or float else `false`.   
+### `number?` _v_ -> _bool_  
+`v : any`  
+Returns `true` if _v_ is an int or float else `false`.   
 
-### `add` _a1_ _a2_ -> _int_ | _float_  
-`type a1 = a2 : int | float`  
-_a1_ + _a2_.  
+### `add` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+_n1_ + _n2_.  
 
-### `sub` _a1_ _a2_ -> _int_ | _float_  
-`type a1 = a2 : int | float`  
-_a1_ - _a2_.  
+### `sub` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+_n1_ - _n2_.  
 
-### `mult` _a1_ _a2_ -> _int_ | _float_  
-`type a1 = a2 : int | float`  
-_a1_ * _a2_.  
+### `mult` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+_n1_ * _n2_.  
 
-### `div` _a1_ _a2_ -> _float_  
-`a1 : float, a2 : float`  
-_a1_ / _a2_.  
+### `div` _n1_ _n2_ -> _float_  
+`n1 : float, n2 : float`  
+_n1_ / _n2_.  
 
-### `exp` _a1_ _a2_ -> _int_ | _float_  
-`type a1 = a2 : int | float`  
-_a1_ ^ _a2_.  
+### `exp` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+_n1_ ^ _n2_.  
 
-### `add1` _a1_ -> _int_ | _float_  
-`a1 : int | float`  
-_a1_ + 1.  
+### `add1` _n_ -> _int_ | _float_  
+`n : int | float`  
+_n_ + 1.  
 
-### `sub1` _a1_ -> _int_ | _float_  
-`a1 : int | float`  
-_a1_ - 1.  
+### `sub1` _n_ -> _int_ | _float_  
+`n : int | float`  
+_n_ - 1.  
 
-### `zero?` _a1_ -> _bool_  
-`a1 : int | float`  
-_a1_ = 0.  
+### `zero?` _n_ -> _bool_  
+`n : int | float`  
+_n_ = 0.  
 
-### `one?` _a1_ -> _bool_  
-`a1 : int | float`  
-_a1_ = 1.  
+### `one?` _n_ -> _bool_  
+`n : int | float`  
+_n_ = 1.  
 
-### `pos?` _a1_ -> _bool_  
-`a1 : int | float`  
-_a1_ > 0.  
+### `pos?` _n_ -> _bool_  
+`n : int | float`  
+_n_ > 0.  
 
-### `neg?` _a1_ -> _bool_  
-`a1 : int | float`  
-_a1_ < 0.  
+### `neg?` _n_ -> _bool_  
+`n : int | float`  
+_n_ < 0.  
 
-### `even?` _a1_ -> _bool_  
-`a1 : int`  
-_a1_ % 2 = 0.  
+### `even?` _n_ -> _bool_  
+`n : int`  
+_n_ % 2 = 0.  
 
-### `odd?` _a1_ -> _bool_  
-`a1 : int`  
-_a1_ % 2 = 1.  
+### `odd?` _n_ -> _bool_  
+`n : int`  
+_n_ % 2 = 1.  
 
-### `value` _a1_ -> _any_  
-`a1 : any`  
-Simply returns _a1_.  
+### `value` _v_ -> _any_  
+`v : any`  
+Simply returns _v_.  
 
-### `abs` _a1_ -> _int_ | _float_  
-`a1 : int | float`  
-Absolute value of _a1_.  
+### `abs` _n_ -> _int_ | _float_  
+`n : int | float`  
+Absolute value of _n_.  
 
-### `to_int` _a1_ -> _int_  
-`a1 : any`  
-Converts _a1_ to int.  
+### `to_int` _v_ -> _int_  
+`v : any`  
+Converts _v_ to int.  
 
-### `to_float` _a1_ -> _float_  
-`a1 : any`  
-Converts _a1_ to float.  
+### `to_float` _v_ -> _float_  
+`v : any`  
+Converts _v_ to float.  
 
-### `to_bool` _a1_ -> _bool_  
-`a1 : any`  
-Converts _a1_ to bool.  
+### `to_bool` _v_ -> _bool_  
+`v : any`  
+Converts _v_ to bool.  
 
-### `to_string` _a1_ -> _string_  
-`a1 : any`  
-Converts _a1_ to string.  
+### `to_string` _v_ -> _string_  
+`v : any`  
+Converts _v_ to string.  
 
-### `car` _a1_ -> _any_  
-`a1 : pair`  
-Gets the `head` of _a1_.  
+### `car` _v_ -> _any_  
+`v : pair`  
+Gets the `head` of _v_.  
 
-### `cdr` _a1_ -> _any_  
-`a1 : pair`  
-Gets the `tail` of _a1_.  
+### `cdr` _v_ -> _any_  
+`v : pair`  
+Gets the `tail` of _v_.  
+
+## List Utils
+
+### `map` _f_ _vs_ -> _list_  
+`f : fun, vs : list`  
+Applies _f_ onto every element of _vs_.  
+
+### `filter` _f_ _vs_ -> _list_  
+`f : fun, vs : list`  
+Returns a list where only the elements when applied onto _f_ return `true`.    
+
+### `max` _n1_ _n2_ -> _list_  
+`f : fun, vs : list`  
+Returns a list where only the elements when applied onto _f_ return `true`.    

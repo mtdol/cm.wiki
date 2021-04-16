@@ -1,4 +1,4 @@
-## std.cm -> IO
+# std.cm -> IO
 
 ### `print2` _a1_ -> _any_  
 `a1 : any`  

@@ -147,6 +147,19 @@ Negative.
 
 ## Type Operators
 
+### `type` _a1_ -> _string_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Returns the string representation of a value's type.
+```
+> type 3
+"int"
+> type true
+"bool"
+> type (struct S (1,2;))
+"struct S"
+```
+
 ### `int?` _a1_ -> _bool_  
 _opdata:_ `7, prefix`  
 `a1 : any`  
@@ -156,3 +169,43 @@ Yields `true` if _a1_ is an integer, else `false`.
 _opdata:_ `7, prefix`  
 `a1 : any`  
 Yields `true` if _a1_ is a float, else `false`.  
+
+### `bool?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is a bool, else `false`.  
+
+### `string?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is a string, else `false`.  
+
+### `fun?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is a function, else `false`.  
+
+### `list?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is a list, else `false`.  
+
+### `pair?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is a pair, else `false`.  
+
+### `null?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is null, else `false`.  
+
+### `void?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is void, else `false`.  
+
+### `eof?` _a1_ -> _bool_  
+_opdata:_ `7, prefix`  
+`a1 : any`  
+Yields `true` if _a1_ is an eof, else `false`.  

@@ -484,9 +484,9 @@ Mutability is set using the argument to the `make_hash` constructor:
 ```
 > make_hash ().
 immutable hash
-> make_hash "immutable".
+> make_hash ("immutable";).
 immutable hash
-> make_hash "mutable".
+> make_hash ("mutable";).
 mutable hash
 ```
 
@@ -494,9 +494,9 @@ Mappings are formed with the `hash_set` operator.
 For immutable hashes `hash_set` yields another hash with the new mapping added or updated.
 For mutable hashes `void` is returned and the mapping is made in the original hash:
 ```
-> hash_to_list : (hash_set (make_hash "immutable") 3 4).
+> hash_to_list : (hash_set (make_hash ("immutable";)) 3 4).
 (3, 4;)
-> def x := make_hash "mutable".
+> def x := make_hash ("mutable";).
 > (hash_set x 3 4).
 > hash_to_list : x.
 (3, 4;)
@@ -504,9 +504,9 @@ For mutable hashes `void` is returned and the mapping is made in the original ha
 
 Hash mappings can be referenced with the `hash_ref` keyword.
 ```
-> hash_ref (hash_set (make_hash "immutable") 3 4) 3.
+> hash_ref (hash_set (make_hash ("immutable";)) 3 4) 3.
 4
-> def x := make_hash "mutable".
+> def x := make_hash ("mutable";).
 > (hash_set x 3 4).
 > hash_ref 3.
 4
@@ -548,7 +548,7 @@ To get all of the keys (in no particular order) in a hashmap as a list use the `
 To get all of the values in a hashmap as a list use the `hash_values` keyword.
 To get the entire hashmap in list format where the list is of form ((key1, value1), (key2, value2), ...;) use the `hash_to_list` keyword
 ```
-> def x := make_hash "mutable".
+> def x := make_hash ("mutable";).
 > (hash_set x 3 5) comma (hash_set x true false).
 > hash_keys x.
 (true, 3;)

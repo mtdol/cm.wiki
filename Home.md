@@ -6,6 +6,8 @@ Welcome to the cm wiki!
 
 [Advanced Operators](https://github.com/mtdol/cm/wiki/Advanced-Operators)
 
+[Built-in Macros](https://github.com/mtdol/cm/wiki/Built-in-Macros)
+
 [IO/System](https://github.com/mtdol/cm/wiki/IO-System)
 
 [Hashes](https://github.com/mtdol/cm/wiki/Hashes)

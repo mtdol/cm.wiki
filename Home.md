@@ -4,6 +4,8 @@ Welcome to the cm wiki!
 
 [Primitive Operators](https://github.com/mtdol/cm/wiki/Primitive-Operators)
 
+[Advanced Operators](https://github.com/mtdol/cm/wiki/Advanced-Operators)
+
 [IO/System](https://github.com/mtdol/cm/wiki/IO-System)
 
 [Standard Library](https://github.com/mtdol/cm/wiki/Standard-Library)

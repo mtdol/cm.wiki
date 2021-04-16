@@ -149,6 +149,16 @@ Takes a list and flattens all sublists into a single list.
 (2, 3, 4;)
 ```    
 
+### `range` _n1_ _n2_ -> _list_  
+`n1 : int, n2 : int`  
+Returns a list of integers `[n1 n2)`  
+```
+> {: range | 0 | 3}
+(0, 1, 2;)
+> {: range | 1 | -2}
+(1, 0, -1;)
+```    
+
 ### `foldl` _f_ _acc_ _vs_ -> _list_  
 `f : (any, any -> any), acc : any, vs : list`  
 Applies each _v_ in _vs_ to _f_ in order left to right, taking the result of `{: f | v | acc}`  
@@ -183,5 +193,31 @@ true
 Returns `f:v1 and f:v2 and ...`     
 ```
 > {: andmap | odd? | {list 2|3}}
+false
+```    
+
+### `member` _elem_ _vs_ -> _list_ | _bool_  
+`elem : any, vs : list`  
+If _elem_ is a member of _vs_ then returns the rest of the list after  
+the first instance of _elem_.  
+If _elem_ is not present, then returns `false`.   
+```
+> {: member | 2 | {list 2|3}}
+(3;)
+> {: member | 3 | {list 2|3}}
+()
+> {: member | 4 | {list 2|3}}
+false
+```    
+
+### `member?` _elem_ _vs_ -> _bool_  
+`elem : any, vs : list`  
+If _elem_ is a member of _vs_ then returns `true` else `false`.  
+```
+> {: member? | 2 | {list 2|3}}
+true
+> {: member? | 3 | {list 2|3}}
+true
+> {: member? | 4 | {list 2|3}}
 false
 ```    

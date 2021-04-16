@@ -4,7 +4,7 @@ Welcome to the cm wiki!
 
 [Primitive Operators](https://github.com/mtdol/cm/wiki/Primitive-Operators)
 
-[Primitive Operators](https://github.com/mtdol/cm/wiki/Basic-Operators)
+[Basic Operators](https://github.com/mtdol/cm/wiki/Basic-Operators)
 
 [Advanced Operators](https://github.com/mtdol/cm/wiki/Advanced-Operators)
 

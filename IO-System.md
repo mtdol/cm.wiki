@@ -3,23 +3,19 @@
 _opdata:_ `0, prefix`  
 _aliases:_ `print`  
 `a1 : any`  
-String coerces _a1_, prints it, prints a newline then returns the value of _a1_.
-Respects `\n`
+String coerces _a1_, prints it, prints a newline then returns the value of _a1_.  
+Respects `\n`.  
+Use `\\n` to escape `\n`.  
 
 ### `write_string` _a1_ -> _void_  
 _opdata:_ `7, prefix`   
 `a1 : string`  
 Prints _a1_, then returns void.  
-Respects `\n`.
-
-### `write_string_raw` _a1_ -> _void_  
-_opdata:_ `7, prefix`   
-`a1 : string`  
-Prints _a1_, then returns void.  
-Treats `\n` as literal.
+Respects `\n`.  
+Use `\\n` to escape `\n`.  
 
 ### `read_string` () -> _string_  
-_opdata:_ `7, prefix`     
+_opdata:_ `0, no_args`     
 Reads a string from standard input.
 
 ## File ops

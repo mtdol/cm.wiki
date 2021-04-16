@@ -540,7 +540,7 @@ false
 true
 > mutable_hash? x.
 true
-> mutable_hash (make_hash ()).
+> mutable_hash? (make_hash ()).
 false
 ```
 

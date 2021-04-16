@@ -19,7 +19,7 @@ a2
 ## Iterators
 
 ### `iter{}` `{a}`  
-Asks `eof? (a)`.  
+Asks `not eof? (a)`.  
 Signals the end of iteration.  
 
 ### `iter` _delta_ -> _any_  

@@ -109,6 +109,18 @@ Applies _f_ onto every element of _vs_.
 `f : fun, vs : list`  
 Returns a list where only the elements when applied onto _f_ return `true`.    
 
-### `max` _n1_ _n2_ -> _list_  
-`f : fun, vs : list`  
-Returns a list where only the elements when applied onto _f_ return `true`.    
+### `max` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+Returns the maximum element.    
+
+### `min` _n1_ _n2_ -> _int_ | _float_  
+`type n1 = n2 : int | float`  
+Returns the minimum element.    
+
+### `maxf` _f_ _v1_ _v2_ -> _any_  
+`f : fun -> int | float, v1 : any, v2 : any`  
+Returns the maximum element when applied onto _f_.    
+
+### `minf` _f_ _v1_ _v2_ -> _any_  
+`f : fun -> int | float, v1 : any, v2 : any`  
+Returns the minimum element when applied onto _f_.    

@@ -35,6 +35,12 @@ _opdata:_ `7, prefix`
 References _v_ in _h_ using _f_ as a handler if _v_ cannot be found.  
 Overrides the hash constructor's handler.  
 
+### `hash_has_key?` _h_ _key_ -> _bool_  
+_opdata:_ `7, prefix`  
+`h : hash, key : any`  
+Returns `true` if _key_ is a mapped key in _h_ else `false`.  
+
+
 ### `hash_keys` _h_ -> _any_ _list_  
 _opdata:_ `7, prefix`  
 `h : hash`  

@@ -124,3 +124,27 @@ Returns the maximum element when applied onto _f_.
 ### `minf` _f_ _v1_ _v2_ -> _any_  
 `f : fun -> int | float, v1 : any, v2 : any`  
 Returns the minimum element when applied onto _f_.    
+
+### `reverse` _xs_ -> _list_  
+`xs : list`  
+Reverses the elements of _xs_.    
+
+### `append` _lsts_ -> _list_  
+`lsts : list list`  
+Takes a list of lists and compresses them into a single list.  
+```
+> {: append | {list {list 1}|{list 2|3}}}
+(1, 2, 3;)
+> {: append | {list {list}|{list 2|{list 3|4}}}}
+(2, (3, 4;);)
+```    
+
+### `flatten` _lsts_ -> _list_  
+`lsts : list`  
+Takes a list and flattens all sublists into a single list.  
+```
+> {: flatten | {list {list 1}|{list 2|3}}}
+(1, 2, 3;)
+> {: flatten | {list {list}|{list 2|{list 3|4}}}}
+(2, 3, 4;)
+```    

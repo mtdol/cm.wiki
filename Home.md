@@ -10,4 +10,6 @@ Welcome to the cm wiki!
 
 [Hashes](https://github.com/mtdol/cm/wiki/Hashes)
 
+[Regex](https://github.com/mtdol/cm/wiki/Regex)
+
 [Standard Library](https://github.com/mtdol/cm/wiki/Standard-Library)

@@ -19,3 +19,38 @@ The same as `s1 $ s2`.
 ### `string_length` _s_ -> _int_  
 `s : string`  
 The same as `length s`.  
+
+### `string_to_list` _s_ -> _string_ _list_  
+`s : string`  
+Turns the string _s_ into a list of chars.  
+```
+> string_to_list:"abcd"
+("a", "b", "c", "d";)
+```
+
+### `list_to_string` _ss_ -> _string_  
+`ss : string list`  
+Turns _ss_ into a single string.
+```
+> list_to_string:{list "a"|"bc"|"d"}
+"abcd"
+```  
+
+### `string_replace` _str_ _targ_ _rep_ -> _string_  
+`str : string, targ : string, rep : string`  
+Replaces every instance of _targ_ with _rep_ in string _str_.
+```
+> {: string_replace | "abcd" | "b" | "zz"}
+azzcd
+> {: string_replace | "abcd" | "" | "^"}
+^a^b^c^d^
+```  
+
+### `format` _str_ _vs_ -> _string_  
+`str : string, vs : list`  
+Takes a string of form `"~1 ~2 ~3 ~1"` and turns it into `"v1 v2 v3 v1"`.  
+Automatically string coerces the members of _vs_.  
+```
+> {: format | "a~1b~2c~1 | {list 1.0|2.0}}
+a1.0b2.0c1.0
+```  

@@ -1,4 +1,4 @@
-## Primitive Operators
+## Basic Operators
 
 ### `comma` _a1_ _a2_ -> _any_  
 _opdata:_ `0, infix`  

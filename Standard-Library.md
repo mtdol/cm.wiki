@@ -4,4 +4,5 @@
 [Math, Lists](https://github.com/mtdol/cm/wiki/Math,-Lists)  
 [Iterators, Generators](https://github.com/mtdol/cm/wiki/Iterators,-Generators)  
 [Strings](https://github.com/mtdol/cm/wiki/Strings)  
+[Hashmap](https://github.com/mtdol/cm/wiki/Hashmap)  
 

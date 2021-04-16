@@ -1,4 +1,4 @@
-## Constructors
+## Basics
 
 ### `make_hash` _lst_ -> _hash_  
 _opdata:_ `7, prefix`  

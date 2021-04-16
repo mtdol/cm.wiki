@@ -21,3 +21,96 @@ ab
 > index (hash_set (make-hash ()) "a" 3) "a"
 3
 ``` 
+
+### `appl` _f_ _lst_ -> _any_  
+_opdata:_ `7, prefix`  
+`f : fun, lst : list`  
+Applies all of the arguments in _lst_ onto _f_.
+```
+> appl (lambda x, y, z := x - y - z) {list 1|2|3}
+-4
+```  
+
+### `eval` _str_ -> _any_ list  
+_opdata:_ `7, prefix`  
+`str : string`  
+Evaluates the statements contained in the string _str_ and returns a list representing
+the results of each statement.
+```
+> eval "1 + 2."
+(3;)
+> eval "1 + 2. "abc" $ "d"."
+(3, "abcd";)
+```  
+
+### `evalxp` _str_ -> _any_  
+_opdata:_ `7, prefix`  
+`str : string`  
+Evaluates the expresson contained in the string _str_ and returns the result.
+```
+> evalxp "1 + 2"
+3
+```  
+
+### `error` _e_ -> _error_  
+_opdata:_ `7, prefix`  
+`e : string | string list`  
+Throws an exception.  
+_e_ can either be a single string or a list of two strings.  
+The first argument is the type of the error, the second is the error message.  
+If no type is given, the type is "GENERIC".
+```
+> error "my message"
+GENERIC: my message
+
+> error {list "MY_TYPE" | "my message"}
+MY_TYPE: my message
+```  
+
+### `gensym` _prefix_ -> _string_  
+_opdata:_ `7, prefix`  
+`prefix : string`  
+Creates a fresh string with the given prefix that has not been gensym'd before.
+```
+> gensym "a_"
+a_0
+> gensym "a_"
+a_1
+> gensym "b_"
+b_2
+> gensym ""
+3
+```  
+
+### `var` _label_ -> _variable_  
+_opdata:_ `7, prefix`  
+`label : string`  
+Constructs a variable of the given name _label_.  
+Any non-empty string can be used as a variable name using this constructor.  
+```
+> def var "a" := 1
+> a
+1
+> var "a"
+1
+---------
+> def var ":b" := 3
+> var ":b"
+3
+> def str := gensym "v"
+> def var str := 4
+> var str
+4
+```  
+
+### `defined?` _label_ -> _bool_  
+_opdata:_ `7, prefix`  
+`label : string`  
+Returns `true` if the var of the given name has not yet been defined, else `false`.
+```
+> defined? "a"
+false
+> def a := 3
+> defined? "a"
+true
+```  

@@ -39,7 +39,7 @@ the results of each statement.
 ```
 > eval "1 + 2."
 (3;)
-> eval "1 + 2. "abc" $ "d"."
+> eval "1 + 2. \"abc\" $ \"d\"."
 (3, "abcd";)
 ```  
 

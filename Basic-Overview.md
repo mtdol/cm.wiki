@@ -138,9 +138,9 @@ CONTRACT: Received type float for var x but expected int.
 hello
 ```
 
-The guards are `int` `bool` `string` `float` `fun` `pair` `list`
-Additionally there are type questions available:
-`int?` `bool?` `string?` `float?` `fun?` `pair?` `list?` `null?` `void?`
+The guards are `int` `bool` `string` `float` `fun` `pair` `list`  
+Additionally there are type questions available:  
+`int?` `bool?` `string?` `float?` `fun?` `pair?` `list?` `null?` `void?` `eof?`
 ```
 > int? 4.8.
 false
@@ -422,7 +422,7 @@ Exceptions can be caught with the try catch syntax:
 The term after `catch` is a variable and can be changed to whatever you wish.
 This var represents an error struct of the following format:
 ```
-struct Error id,message;
+struct Error {list id | message}
 ```
 For example to match an error:
 
@@ -448,7 +448,7 @@ Examples:
 > error "my message".
 GENERIC: my message
 
-> error "MY_TYPE","my message";.
+> error {list "MY_TYPE" | "my message"}.
 MY_TYPE: my message
 ```
 
@@ -712,12 +712,6 @@ Macro applications can also be nested:
 > {add {add 4 | 5} | {add 1}}
 10
 ```
-When a macro is applied, the args are evaluated first (eager evaluation)  
-and are then passed to the macro to be evaluated.  
-
-If a macro is declared in another module, the macro will be evaluated in the context of that module.  
-Thus, private macros can be exposed through a public macro in a file.  
-
 
 The `|` operator is required to separate macro args within a macro application.  
 To escape `|` simply use `\|` instead.
@@ -725,6 +719,13 @@ To escape `|` simply use `\|` instead.
 > {vari + | \| false -> 1 else 2 | 3}
 5
 ```
+
+When a macro is applied, the args are evaluated first (eager evaluation)  
+and are then passed to the macro to be evaluated.  
+
+If a macro is declared in another module, the macro will be evaluated in the context of that module.  
+Thus, private macros can be exposed through a public macro in a file.  
+
 
 ### Recursive Macros
 The `REST` macro arg can be used to refer to the remaining arguments to the macro application.  

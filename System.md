@@ -24,5 +24,5 @@ Pretty prints the contents of the current directory.
 Prints the current directory.  
 
 ### `catf` _f_ -> _void_  
-`f : string`
+`f : string`  
 Pretty prints the contents of a file.  

@@ -212,7 +212,7 @@ Yields `true` if _a1_ is an eof, else `false`.
 
 ### `struct?` _label_ _v_ -> _bool_  
 _opdata:_ `7, prefix`  
-`a1 : variable, a2 : any`  
+`label : variable, v : any`  
 Yields `true` if _v_ is a struct of type _label_, else `false`.  
 To match any struct type, use `_` as the _label_.  
 ```

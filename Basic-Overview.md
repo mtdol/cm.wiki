@@ -22,33 +22,69 @@ Inline comments can be written with the `{--}` macro.
 1 + {-- inline comment} 2
 ```
 
-`{` and `}` within the inline comment can be escaped with `\`.
+`{` and `}` within the inline comment must be escaped with `\`.
 ```
 {-- these \{ characters \} are escaped}
 ```
 
 ## Value Types
-The fundamental values are ints, floats, bools, strings, pair (cons), list, null, fun (lambda), struct, void, and eof.
+The fundamental values are `int`, `float`, `bool`, `string`, `pair` (cons), `list`, `null`, `fun` (lambda), `struct`, `void`, and `eof`.
 
-Ints are merely positive and negative integers such as `1` `30` and `-458`.  
+### Int
 
-Floats are like ints but have a `.` followed by another int, ie. `3.0` `4.5` and `-76.386`.
-Floats must feature a `.`.
+`int` are merely positive and negative integers such as `1` `30` and `-458`.  
 
-Bools are the values `true` and `false`.
+### Float
 
-Strings are written with two double-quotes such as:
-`"str"` or `"longer str"`.
-Strings can contain `"` as long as they are prefixed with `\`.  
-`"string \"within\" a string"`  
+`float` are like `int` but have a `.` followed by another `int`, ie. `3.0` `4.5` and `-76.386`.
+Floats must feature a `.`.  
 
-Pairs are created with the `,` operator. They have a head and a tail that can be referenced with the \` and ~ operator respectively.  
+### Bool
 
-Lists are pairs that eventually end in the value null `()`.
+`bool` are the values `true` and `false`.  
+The logical operators such as `and` and `not` operate on `bool`.   
 
-`void` indicates the lack of meaningful computation and `eof` indicates the end of a stream.  
+### String
 
-Lambdas are anonymous functions and are created with the `lambda` keyword and are discussed later.
+`string` are written with two double-quotes like `"str"`.  
+
+`string` can contain `"` as long as they are prefixed with `\`.  
+For example: `"string \"within\" a string"`.  
+
+`\n` is used within `string` to represent a newline.  
+
+### Pair
+
+`pair` are created with the `,` operator.  
+They have a head and a tail that can be referenced with the \` and ~ operator respectively.  
+
+### List
+
+`list` are `pair` that eventually end in the value null `()`.  
+```
+-- a non-list pair
+1,2,3
+-- a list pair
+1,2,()
+```
+
+### Void
+
+`void` indicates the lack of meaningful computation.  
+Many operations like `write_string` and `while` produce `void` as a result.  
+
+### EOF
+
+`eof` indicates the end of a stream.  
+
+### Fun
+
+Lambdas are anonymous functions and are created with the `lambda` keyword and are discussed later.  
+
+### Struct
+
+Structs are created with the `struct` keyword and are used to create new data-types.  
+Structs are discussed later.  
 
 
 ## Basics and Assignment
@@ -59,15 +95,16 @@ Lambdas are anonymous functions and are created with the `lambda` keyword and ar
 3
 ```
 
-"Private" variables are declared with a leading underscore:
+Private variables are declared with a leading underscore:
 ```
 def _x := 3.
 ```
+Private variables are only accessible in the module that they were declared.  
 
 Accessing variables before they have been defined yields an error:
 ```
 > x.
-1:UNDEFINED: Var x has not yet been defined.
+UNDEFINED: Var x has not yet been defined.
 ```
 
 Local bindings can be created with the `let` keyword.
@@ -92,7 +129,7 @@ Local bindings replace global bindings in local scope:
 Bindings can be guarded, but will only be guarded for their first assignment
 ```
 > def int x := 3.0.
-1:CONTRACT: Received type float for var x but expected int.
+CONTRACT: Received type float for var x but expected int.
 > def int x := 3.
 > x.
 3
@@ -515,7 +552,7 @@ Hash mappings can be referenced with the `hash_ref` keyword.
 If a mapping cannot be found then a HASHREF error is raised.
 ```
 > hash_ref x 5.
-1:HASHREF: Could not find key 5 in hash.
+HASHREF: Could not find key 5 in hash.
 ```
 
 To subvert this error, the `hash_ref_check` keyword can be used.
@@ -675,6 +712,12 @@ Macro applications can also be nested:
 > {add {add 4 | 5} | {add 1}}
 10
 ```
+When a macro is applied, the args are evaluated first (eager evaluation)  
+and are then passed to the macro to be evaluated.  
+
+If a macro is declared in another module, the macro will be evaluated in the context of that module.  
+Thus, private macros can be exposed through a public macro in a file.  
+
 
 The `|` operator is required to separate macro args within a macro application.  
 To escape `|` simply use `\|` instead.
@@ -685,7 +728,7 @@ To escape `|` simply use `\|` instead.
 
 ### Recursive Macros
 The `REST` macro arg can be used to refer to the remaining arguments to the macro application.  
-`REST` must be the final argument to the macro def.
+`REST` must be the final argument to the macro def.  
 ```
 -- variadic infix operator
 #:def:vari{op|v|REST} (v) op {vari op|REST}
@@ -809,12 +852,10 @@ end.
 ## IO
 The `@` aka `print` keyword prints its argument to standard out while also printing a newline and
 returning the value that it prints. "\n" is interpreted as newline.   
+
 The `write_string` keyword is just like `@` except that it does not add a newline and returns void.  
-The `write_string_raw` keyword prints its argument but does not treat "\n" as newline.  
 
 The `read_string` keyword takes in an int as its argument and returns a string of that length.  
-The `peek_string` keyword peeks at standard input (without consuming.) It takes in two ints,
-where the first is the number of chars to read, and the second is the number of bytes at the begining of the input to skip.  
 
 The `read_line` keyword will read from standard input until a newline is reached.  
  
@@ -824,7 +865,7 @@ The `read_line` keyword will read from standard input until a newline is reached
 -- Find Factorial n
 def fact := lam int n :=
     | n < 2 -> 1
-    else n * (fact:(n - 1)).
+    else n * (fact:(n - 1))//
     
 -- prints 24
 @ fact:4.
@@ -833,7 +874,7 @@ def fact := lam int n :=
 
 -- yields larger number
 def max := lam int n1, int n2 :=
-    if n1 > n2 then n1 else n2.
+    if n1 > n2 then n1 else n2//
 
 -- prints 7
 @ {: max | 4 | 7}.
@@ -846,19 +887,19 @@ def max := lam int n1, int n2 :=
 -- Finds last element of list, or errors if list is null
 def get_last := lam list lst := 
     match lst 
-    | () -> error "List was empty." 
+    | () -> error {list "CONTRACT" | "List was empty."} 
     | h; -> h 
     | h, t -> get_last:t
-    end.
+    end//
    
 -- prints 7
-@ get_last:(3,5,7;).
+@ get_last:{list 3|5|7}.
 
 -- prints 3
-@ get_last:(3;).
+@ get_last:{list 3}.
 
 -- throws error
-@ get_last:null.
+@ get_last:{list}.
 
 
 --------------------------------
@@ -878,28 +919,27 @@ defun print_range (int r1, int r2) :=
 --------------------------------
 
 -- types valid for btree
-def b_types := ("struct Bn", "struct Leaf";).
+def b_types := {list "struct Bn" | "struct Leaf"}.
 
 -- creates binary tree node schema
 typedef Bn := 
     dynamic val,
     types b_types left,
-    types b_types right;.
+    types b_types right;//
     
 -- creates leaf schema (notice no args to type constructor)
 typedef Leaf := ().
 
 -- simple binary node (parens are necessary around sub struct constructors for syntax reasons)
-def b1 := struct Bn (5, (struct Leaf ()), (struct Leaf ());).
+def b1 := struct Bn {list 5 | struct Leaf () | struct Leaf ()}.
 -- another with a deeper subtree
 def b2 := 
-    struct Bn 
-        (5,
-        (struct Bn 
-            (3,
-            (struct Leaf ()),
-            (struct Leaf ());)),
-        (struct Leaf ());).
+    struct Bn {list
+        5 
+        | struct Bn 
+            {list 3 | struct Leaf () | struct Leaf ()}
+        | struct Leaf ()
+}//
 
 -- yields the height of a binary tree
 defun bn_height (types b_types n) := 

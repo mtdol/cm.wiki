@@ -13,8 +13,20 @@ Only defined if the current system is unix.
 
 ## File-system ops
 
+### `path_separator` -> _string_  
+Returns `"\\"` if current system is windows else `"/"`.  
+
+### `build_path` _elems_ -> _string_  
+`elems : list`  
+Builds a path out of the given path elements.  
+
+### `ls_build` _arg_ -> _string_ _list_  
+`arg : string`  
+Returns a list of strings like `ls` except now every element  
+has been build with _arg_ preceding it.  
+
 ### `cd2` _s_ -> _void_ | _error_  
-`s : string`
+`s : string`  
 Only cds if the directory _s_ exists, else throws a `SYSTEM` exception.  
 
 ### `lsc` () -> _void_  

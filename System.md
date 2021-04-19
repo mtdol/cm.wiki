@@ -2,10 +2,10 @@
 
 ## Macros
 
-### `win{}` `{}`
+### `windows{}` `{}`
 Only defined if the current system is windows.  
 
-### `mac{}` `{}`
+### `macosx{}` `{}`
 Only defined if the current system is macosx.  
 
 ### `unix{}` `{}`

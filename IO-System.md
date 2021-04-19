@@ -35,6 +35,10 @@ _opdata:_ `7, prefix`
 Writes _v_ to _file_, appending to the file if it already exists.
 
 ## System
+### `system_type` () -> _string_   
+_opdata:_ `0, no_args`   
+Returns the type of the system, either `"windows"`, `"macosx"`, or `"unix"`.   
+
 ### `ls` _dir_ -> _string_ _list_    
 _opdata:_ `7, prefix`   
 `dir : string`  

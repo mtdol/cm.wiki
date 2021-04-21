@@ -208,11 +208,19 @@ Variables can also be used with or without guards:
 -1
 ```
 
-Finally the `when` keyword can be used to add extra conditions to a match case
+The `when` keyword can be used to add extra conditions to a match case
 ```
 > match 5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end.
 -5
 > match -5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end.
+-10
+```
+
+The `?` keyword can be used to add a custom guard to a given match variable.  
+```
+> match 5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end.
+-5
+> match -5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end.
 -10
 ```
 

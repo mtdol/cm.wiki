@@ -210,28 +210,6 @@ _opdata:_ `7, prefix`
 `a1 : any`  
 Yields `true` if _a1_ is an eof, else `false`.  
 
-### `struct?` _label_ _v_ -> _bool_  
-_opdata:_ `7, prefix`  
-`label : variable, v : any`  
-Yields `true` if _v_ is a struct of type _label_, else `false`.  
-To match any struct type, use `_` as the _label_.  
-```
-> typedef S1 := a,b;
-> typedef S2 := a;
-> struct? S1 (struct S1 {list 1|2})
-true
-> struct? S1 (struct S2 {list 1})
-false
-> struct? S1 4
-false
-> struct? _ (struct S1 {list 1|2})
-true
-> struct? _ (struct S2 {list 1})
-true
-> struct? _ 4
-false
-```
-
 ## Misc
 
 ### `length` _v_ -> _int_  

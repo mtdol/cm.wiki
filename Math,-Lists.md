@@ -67,6 +67,42 @@ _n_ % 2 = 0.
 `n : int`  
 _n_ % 2 = 1.  
 
+### `is_int?` _v_ -> _bool_  
+`v : any`  
+Asks `int?`.  
+
+### `is_float?` _v_ -> _bool_  
+`v : any`  
+Asks `float?`.  
+
+### `is_bool?` _v_ -> _bool_  
+`v : any`  
+Asks `bool?`.  
+
+### `is_string?` _v_ -> _bool_  
+`v : any`  
+Asks `string?`.  
+
+### `is_list?` _v_ -> _bool_  
+`v : any`  
+Asks `list?`.  
+
+### `is_pair?` _v_ -> _bool_  
+`v : any`  
+Asks `pair?`.  
+
+### `is_eof?` _v_ -> _bool_  
+`v : any`  
+Asks `eof?`.  
+
+### `is_void?` _v_ -> _bool_  
+`v : any`  
+Asks `void?`.  
+
+### `is_fun?` _v_ -> _bool_  
+`v : any`  
+Asks `fun?`.  
+
 ### `value` _v_ -> _any_  
 `v : any`  
 Simply returns _v_.  

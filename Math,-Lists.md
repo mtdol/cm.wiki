@@ -69,39 +69,43 @@ _n_ % 2 = 1.
 
 ### `is_int?` _v_ -> _bool_  
 `v : any`  
-Asks `int?`.  
+Asks `int? v`.  
 
 ### `is_float?` _v_ -> _bool_  
 `v : any`  
-Asks `float?`.  
+Asks `float? v`.  
 
 ### `is_bool?` _v_ -> _bool_  
 `v : any`  
-Asks `bool?`.  
+Asks `bool? v`.  
 
 ### `is_string?` _v_ -> _bool_  
 `v : any`  
-Asks `string?`.  
+Asks `string? v`.  
 
 ### `is_list?` _v_ -> _bool_  
 `v : any`  
-Asks `list?`.  
+Asks `list? v`.  
 
 ### `is_pair?` _v_ -> _bool_  
 `v : any`  
-Asks `pair?`.  
+Asks `pair? v`.  
 
 ### `is_eof?` _v_ -> _bool_  
 `v : any`  
-Asks `eof?`.  
+Asks `eof? v`.  
 
 ### `is_void?` _v_ -> _bool_  
 `v : any`  
-Asks `void?`.  
+Asks `void? v`.  
 
 ### `is_fun?` _v_ -> _bool_  
 `v : any`  
-Asks `fun?`.  
+Asks `fun? v`.  
+
+### `is_struct?` _label_ _v_ -> _bool_  
+`label : string, v : any`  
+Asks `struct? (var label) v`.  
 
 ### `value` _v_ -> _any_  
 `v : any`  

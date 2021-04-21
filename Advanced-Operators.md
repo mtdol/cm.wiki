@@ -2,13 +2,16 @@
 
 ### `index` _a1_ _a2_ -> _any_  
 _opdata:_ `7, prefix`  
-`a1 : string | list | hash, a2 : any`  
+`a1 : string | list | hash | struct, a2 : any`  
 Indexes _a1_ with _a2_.  
-_a1_ can be either a string, list, or hash.  
-If _a1_ is a string or list, then _a2_ must either be an integer
-representing an index, or it must be a list of two indexes representing
-a slice of the list/string. 
-If _a1_ is a hash, then _a2_ is the key to the hash. 
+
+_a1_ can be either a string, list, hash, or struct:  
+1. If _a1_ is a string or list, then _a2_ must either be an integer
+representing an index,  
+or it must be a list of two indexes representing
+a slice of the list/string.  
+2. If _a1_ is a hash, then _a2_ is the key to the hash.  
+3. If _a1_ is a struct, then _a2_ is a variable representing a schema element of the struct.   
 ```
 > index "abc" 1
 b
@@ -20,6 +23,9 @@ ab
 (1, 2;)
 > index (hash_set (make-hash ()) "a" 3) "a"
 3
+> typedef S := int a, b;
+> index (struct S {list 3 | 4}) b
+4
 ``` 
 
 ### `appl` _f_ _lst_ -> _any_  

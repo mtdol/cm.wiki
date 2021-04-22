@@ -335,12 +335,23 @@ This chaining of lambdas can be simplified with `,`
 def add_both := lam x, y := x + y.
 ```
 
-The `defun` keyword can be used as a shorthand for a def assignment to a lambda.
+The `defun` keyword can be used to create a named function.  
 ```
 defun var vars := expr
 ```
+The vars operand must be wrapped up in parens if it is any more than a single variable.  
 
-The vars operand must be wrapped up in parens if it is any more than a single variable.
+
+Functions created with `defun` will have a name stored with them unlike `lambda`  
+which are anonymous.  
+```
+> defun addf (int x, int y) := x + y
+> def add := lambda int x, int y := x + y
+> string addf
+function addf
+> string add
+lambda
+```
 
 Examples:
 ```

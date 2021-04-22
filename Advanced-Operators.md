@@ -120,3 +120,30 @@ false
 > defined? "a"
 true
 ```  
+
+### `when` _expr1_ _expr2_ -> _any_  
+_opdata:_ `0, infix`  
+`expr1 : match_expr, expr2 : bool`  
+Match operator.  
+Only matches when _expr2_ evaluates to `true`.  
+Can only be used in match exprs.  
+```
+> match 3 | a when even?:a -> a - 1 | a when odd?:a -> a + 1 end
+4
+```
+
+### `?` _label_ _func_ -> _any_  
+_opdata:_ `7, prefix`  
+`label : variable, func : (any -> bool)`  
+Match operator.  
+Guard operator.    
+Only matches when a value applied onto _func_ evaluates to `true`.  
+Can only be used in match exprs and guard exprs.  
+```
+> match 3 | ? a even? -> a - 1 | ? a odd? -> a + 1 end
+4
+> def ? x odd? := 3
+3
+> def ? x odd? := 4
+CONTRACT: Received type "int" for var x but expected a value matching function odd?.
+```

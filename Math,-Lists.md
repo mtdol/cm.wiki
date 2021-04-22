@@ -320,6 +320,16 @@ Builds a list by applying each element in `[0 n)` onto _f_.
 (false, true, false, true, false;)
 ```   
 
+### `index_where` _vs_ _f_ -> _int_ | _bool_  
+`vs : list, f : (any -> bool)`  
+Returns the first index where `f:v` returns `true`.  
+If no such index exists, then returns `false`.  
+
+### `index_of` _vs_ _elem_ -> _int_ | _bool_  
+`vs : list, elem : any`  
+Returns the first index where `v == elem`.  
+If no such index exists, then returns `false`.  
+
 ### `last` _vs_ -> _any_ | _error_  
 `vs : list`  
 Returns the final element of _vs_.  
@@ -335,12 +345,6 @@ from _is_ is updated with _updater_.
 Returns a list exactly the same as _vs_ except every _v_ corresponding to an index _i_  
 from _is_ is set to _elem_.  
 
-### `index_where` _vs_ _f_ -> _int_ | _bool_  
+### `count` _vs_ _f_ -> _int_  
 `vs : list, f : (any -> bool)`  
-Returns the first index where `f:v` returns `true`.  
-If no such index exists, then returns `false`.  
-
-### `index_of` _vs_ _elem_ -> _int_ | _bool_  
-`vs : list, elem : any`  
-Returns the first index where `v == elem`.  
-If no such index exists, then returns `false`.  
+Returns the number of elements in _vs_ where _f_ yields `true`.  

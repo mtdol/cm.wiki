@@ -412,6 +412,31 @@ CONTRACT: Received type string for var x but expected one of (int, float;).
 GENERIC: Could not validate struct against type schema: ...
 ```
 
+## `?` guard
+The `?` operator can be used in guard expressions to allow a function to be used to guard a variable.  
+The syntax is as follows:
+```
+? var function
+```
+The function must take one argument and return a `bool` value.  
+An exception will be thrown if the argument supplied to the variable yields false  
+when applied onto the guard function.  
+
+examples:
+```
+> defun add1_if_odd (? x odd?) := x + 1  
+> add1_if_odd:1
+2
+> add1_if_odd:2
+CONTRACT: Received type "int" for var x but expected a value matching function odd?.
+> typedef S := ? a odd?, ? b (lambda x := not (odd?:x));
+> struct S {list 1|2}
+(struct S (1, 2;))
+> struct S {list 2|3}
+CONTRACT: Could not validate struct against type schema:
+...
+```
+
 ## Error Handling
 Errors messages have the following form:
 ```

@@ -320,6 +320,11 @@ Builds a list by applying each element in `[0 n)` onto _f_.
 (false, true, false, true, false;)
 ```   
 
+### `last` _vs_ -> _any_ | _error_  
+`vs : list`  
+Returns the final element of _vs_.  
+If _vs_ is an empty list, then a `CONTRACT` exception is raised.     
+
 ### `index_where` _vs_ _f_ -> _int_ | _bool_  
 `vs : list, f : (any -> bool)`  
 Returns the first index where `f:v` returns `true`.  

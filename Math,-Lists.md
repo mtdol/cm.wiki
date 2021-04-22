@@ -288,4 +288,14 @@ Builds a list by applying each element in `[0 n)` onto _f_.
 ```
 > {: build_list | 5 | odd?}
 (false, true, false, true, false;)
-```    
+```   
+
+### `index_where` _vs_ _f_ -> _int_ | _bool_  
+`vs : list, f : (any -> bool)`  
+Returns the first index where `f:v` returns `true`.  
+If no such index exists, then returns `false`.  
+
+### `index_of` _vs_ _elem_ -> _int_ | _bool_  
+`vs : list, elem : any`  
+Returns the first index where `v == elem`.  
+If no such index exists, then returns `false`.  

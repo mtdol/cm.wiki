@@ -139,6 +139,36 @@ Gets the `head` of _v_.
 `v : pair`  
 Gets the `tail` of _v_.  
 
+## list questions
+
+### `homogeneous_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if _vs_ is a list where all elements are of the same type, else `false`.  
+
+### `list_of_type?` _vs_ _typ_ -> _bool_  
+`vs : any, typ : string`  
+Returns `true` if every element of _vs_ is of type _typ_, else `false`.  
+
+### `int_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if every element of _vs_ is of type `int`, else `false`.  
+
+### `float_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if every element of _vs_ is of type `float`, else `false`.  
+
+### `string_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if every element of _vs_ is of type `string`, else `false`.  
+
+### `bool_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if every element of _vs_ is of type `bool`, else `false`.  
+
+### `fun_list?` _vs_ -> _bool_  
+`vs : any`  
+Returns `true` if every element of _vs_ is of type `fun`, else `false`.  
+
 ## List Utils
 
 ### `map` _f_ _vs_ -> _list_  

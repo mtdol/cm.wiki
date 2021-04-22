@@ -323,7 +323,17 @@ Builds a list by applying each element in `[0 n)` onto _f_.
 ### `last` _vs_ -> _any_ | _error_  
 `vs : list`  
 Returns the final element of _vs_.  
-If _vs_ is an empty list, then a `CONTRACT` exception is raised.     
+If _vs_ is an empty list, then a `CONTRACT` exception is raised.  
+
+### `list_update` _vs_ _is_ _updater_ -> _list_  
+`vs : list, is : ? int_list?, updater : (any -> any)`  
+Returns a list exactly the same as _vs_ except every _v_ corresponding to an index _i_  
+from _is_ is updated with _updater_.  
+
+### `list_set` _vs_ _is_ _elem_ -> _list_  
+`vs : list, is : ? int_list?, elem : any`  
+Returns a list exactly the same as _vs_ except every _v_ corresponding to an index _i_  
+from _is_ is set to _elem_.  
 
 ### `index_where` _vs_ _f_ -> _int_ | _bool_  
 `vs : list, f : (any -> bool)`  

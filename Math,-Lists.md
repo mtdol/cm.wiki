@@ -351,7 +351,7 @@ Returns the number of elements in _vs_ where _f_ yields `true`.
 
 ### `duplicates?` _vs_ -> _bool_  
 `vs : list`  
-Returns `true` if _vs_ contains duplicate elements, else false.  
+Returns `true` if _vs_ contains duplicate elements, else `false`.  
 
 ### `remove_duplicates` _vs_ -> _list_  
 `vs : list`  

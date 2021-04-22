@@ -348,3 +348,11 @@ from _is_ is set to _elem_.
 ### `count` _vs_ _f_ -> _int_  
 `vs : list, f : (any -> bool)`  
 Returns the number of elements in _vs_ where _f_ yields `true`.  
+
+### `duplicates?` _vs_ -> _bool_  
+`vs : list`  
+Returns `true` if _vs_ contains duplicate elements, else false.  
+
+### `remove_duplicates` _vs_ -> _list_  
+`vs : list`  
+Returns _vs_ except with all duplicate elements removed.    

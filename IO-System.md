@@ -14,9 +14,13 @@ Prints _a1_, then returns void.
 Respects `\n`.  
 Use `\\n` to escape `\n`.  
 
-### `read_string` () -> _string_  
+### `read_line` () -> _string_  
 _opdata:_ `0, no_args`     
-Reads a string from standard input.
+Reads a from standard input until a `\n` is found.  
+
+### `read_string` _n_ -> _string_  
+_opdata:_ `7, prefix`     
+Reads _n_ chars from standard input.  
 
 ## File ops
 ### `getlinesf` _file_ -> _string_ _list_  

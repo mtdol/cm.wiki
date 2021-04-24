@@ -74,6 +74,11 @@ Returns an anonymous function.
 ```
 > (lambda x := x + 1):5
 6
+> def add1 := lambda x := x + 1
+> add1
+lambda
+> add1:3
+4
 ```  
 
 Multiple lambdas can be chained together with `,`
@@ -82,6 +87,18 @@ Multiple lambdas can be chained together with `,`
 -6
 > -- equivalent
 > (lambda x := lambda y := lambda z := x - y - z):3:4:5
+-6
+```
+
+### `defun` _func_label_ (_guard_ _arg_label_, ...) `:=` _e_ -> fun  
+`guard : guard_expr, func_label : variable, arg_label : variable, e : expr`  
+Creates a named function.  
+_func_label_ is the name and the _arg_labels_ are the arguments.  
+```
+> defun sub3 (int x, int y, int z) := x - y - z
+> sub3
+function sub3
+> sub3:3:4:5
 -6
 ```
 

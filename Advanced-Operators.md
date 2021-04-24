@@ -158,3 +158,20 @@ Can only be used in match exprs and guard exprs.
 > def ? x odd? := 4
 CONTRACT: Received type "int" for var x but expected a value matching function odd?.
 ```
+
+### `...`  
+_opdata:_ `0, no_args`  
+List match operator. Used only in match-exprs.  
+Matches a series of items consed together and returns them as a list.  
+```
+> match 1,2,3 | a, ... -> a end
+(1, 2, 3;)
+> match 1,2,3 | a, b, ... -> b, a; end
+((2, 3;), 1;)
+> match 1,2,3; | a, ...; -> a end
+(1, 2, 3;)
+> match 1,2,3; | a, ..., b; -> a, b; end
+((1, 2;), 3;)
+> match 1, (struct S (2,3;)), 4, 5; | a, (struct S (b, ...;)), c, ...; -> a, b, c; end
+(1, (2, 3;), (4, 5;);)
+```

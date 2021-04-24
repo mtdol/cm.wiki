@@ -224,6 +224,20 @@ The `?` keyword can be used to add a custom guard to a given match variable.
 -10
 ```
 
+The `...` keyword is used to match a series of elements.  
+```
+> match 1,2,3 | a, ... -> a end
+(1, 2, 3;)
+> match 1,2,3 | a, b, ... -> b, a; end
+((2, 3;), 1;)
+> match 1,2,3; | a, ...; -> a end
+(1, 2, 3;)
+> match 1,2,3; | a, ..., b; -> a, b; end
+((1, 2;), 3;)
+> match 1, (struct S (2,3;)), 4, 5; | a, (struct S (b, ...;)), c, ...; -> a, b, c; end
+(1, (2, 3;), (4, 5;);)
+```
+
 ## structs
 The type of a struct must first be created using the `typedef` keyword.
 ```

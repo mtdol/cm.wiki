@@ -27,6 +27,8 @@ Assigns a new value to _v_ without creating a new reference.
 This is useful if you want to change the value of a variable in another file  
 without destroying the reference in the current module-space.  
 
+Returns the value of _v_.  
+
 The _guard_ is optional.  
 
 _Example:_  

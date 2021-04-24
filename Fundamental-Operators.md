@@ -23,6 +23,15 @@ _Example:_
 CONTRACT: Received type "int" for var z but expected float.
 ```
 
+Multiple labels can be chained together with `,`
+```
+> def x,y,z := 2
+2
+> x,y,z
+(2, 2, 2)
+```
+
+
 ### `set` _guard_ _label_ `:=` _v_ -> any  
 `guard : guard_expr, label : variable, v : any`  
 Assigns a new value to _v_ without creating a new reference.  
@@ -49,6 +58,31 @@ def v := 3//
 -- meaning that all files that access the shared `v`
 -- will get the updated value `4`
 set v := 4//
+```
+
+### `let` _guard_ _label_ `:=` _v_ in _e_ -> any  
+`guard : guard_expr, label : variable, v : any, e : expr`  
+Assigns _v_ to _label_ and uses it as a local variable to compute _e_.  
+```
+> let x := 3 in x + 1
+4
+```
+
+### `lambda` _guard_ _label_ `:=` _e_ -> fun  
+`guard : guard_expr, label : variable, e : expr`  
+Returns an anonymous function.  
+```
+> (lambda x := x + 1):5
+6
+```  
+
+Multiple lambdas can be chained together with `,`
+```
+> (lambda x,y,z := x - y - z):3:4:5
+-6
+> -- equivalent
+> (lambda x := lambda y := lambda z := x - y - z):3:4:5
+-6
 ```
 
 ### `then` _a1_ -> any  

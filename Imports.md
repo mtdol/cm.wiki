@@ -37,12 +37,12 @@ _Example:_
 #:lazy_import "std.cm" -> var add1, type S, macro list
 ```
 
-The `label` should be surrounded in quotes if it contains a `,` to escape it:  
+The `label` should be surrounded in quotes if it contains a `,` or `->` to escape it:  
 ```
 -- wrong
-#:lazy_import "file.cm" -> macro ,,, , var f
+#:lazy_import "file.cm" -> macro ,->,, , var f
 -- correct
-#:lazy_import "file.cm" -> macro ",,,", var f
+#:lazy_import "file.cm" -> macro ",->,,", var f
 ```
 
 ### `#:lazy_import:` _prefix_ `space` _args_

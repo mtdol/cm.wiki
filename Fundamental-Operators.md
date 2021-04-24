@@ -85,6 +85,8 @@ Multiple lambdas can be chained together with `,`
 -6
 ```
 
+## Conditional
+
 ### `then` _a1_ -> any  
 `_a1_ : any`  
 Yields _a1_.  

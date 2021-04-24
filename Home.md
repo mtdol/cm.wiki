@@ -2,6 +2,8 @@ Welcome to the cm wiki!
 
 [Basic Overview](https://github.com/mtdol/cm/wiki/Basic-Overview)
 
+[Fundamental Operators](https://github.com/mtdol/cm/wiki/Fundamental-Operators)  
+
 [Basic Operators](https://github.com/mtdol/cm/wiki/Basic-Operators)
 
 [Advanced Operators](https://github.com/mtdol/cm/wiki/Advanced-Operators)

@@ -190,3 +190,32 @@ catch err with
     | struct Error (_,msg;) -> 3
     end//
 ```
+
+## Looping
+
+### `while` _e1_ `do` _e2_ -> void  
+`e1 : (expr -> bool), e2 : expr`  
+Runs _e2_ as long as _e1_ evaluates to `true`.  
+
+```
+def x := 0//
+-- prints 1 2 3 4
+while x < 5 do
+  @ def x := x + 1//
+-- prints 5
+@ x
+```
+
+### `foreach` _e1_ in _e2_ `do` _e3_ -> void  
+`e1 : match_expr, e2 : (expr -> list), e3 : expr`  
+Matches _e1_ against list expression _e2_ and then runs _e3_, each time consuming more elements from _e2_.  
+```
+> foreach x in {list 1|2|3} do @x+1
+2
+3
+4
+> foreach x,y in {list 1,2|2,3|3,4} do @ x + y
+3
+5
+7
+```

@@ -120,17 +120,31 @@ _aliases:_ `carret`
 `type a1 = a2 : int | float`  
 Exponentiation.
 
-### `::` _a1_ _a2_ -> _any_ 
+### `::` _a1_ _a2_ -> _any_  
 _opdata:_ `6, infix`  
 _aliases:_ `appindex`    
 `a1 : hash | list | string, a2 : int | int list | any`  
 Applies `index` _a1_ _a2_.
 
-### `:` _a1_ _a2_ -> _any_ 
+### `:` _a1_ _a2_ -> _any_  
 _opdata:_ `6, infix`  
 _aliases:_ `apply`    
 `a1 : fun, a2 : any`  
 Function application.
+
+### `:>` _f_ -> _any_  
+_opdata:_ `7, prefix`  
+_aliases:_ `appnull`  
+`f : fun`  
+Equivalent to `f:()`.  
+Useful for application onto functions that take no arguments.  
+```
+> defun f := 3
+> f:()
+3
+> :>f
+3
+```
 
 ### `+` _a1_ -> _int_ | _float_  
 _opdata:_ `7, prefix`  

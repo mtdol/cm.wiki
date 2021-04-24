@@ -1,5 +1,7 @@
 # Fundamental Operators
 
+## Basic
+
 ### `def` _guard_ _label_ `:=` _v_ -> any
 `guard : guard_expr, _label_ : variable, _v_ : any`  
 Creates a global binding from _label_ to _v_, as long as _v_ satisfies the _guard_.  
@@ -95,4 +97,96 @@ defun f (int n) :=
   | n > 0 -> "pos"
   | n < 0 -> "neg"
   else "zero"//
+```
+
+## Match operators
+
+### `match` _v_ _a1_ ... `end`  
+`v : any, a1 : case`  
+Match expression.  
+Matches a number of `case`s where the left hand side of the case  
+is an expression to match against _v_.  
+
+```
+-- yields "its an int: 3"
+match 3
+| float a -> a + 1.0
+| string a -> a $ ", cool"
+| int a -> "its an int: " $ a
+end
+
+-- yields "1b3.0"
+match {list 1|"b"|3.0}
+| a, int b, c; -> b * 2
+| a, string b, c; -> a $ b $ c
+end
+```
+
+### `when` _expr1_ _expr2_ -> _any_  
+_opdata:_ `0, infix`  
+`expr1 : match_expr, expr2 : bool`  
+Match operator.  
+Only matches when _expr2_ evaluates to `true`.  
+Can only be used in match exprs.  
+```
+> match 3 | a when even?:a -> a - 1 | a when odd?:a -> a + 1 end
+4
+```
+
+### `?` _label_ _func_ -> _any_  
+_opdata:_ `7, prefix`  
+`label : variable, func : (any -> bool)`  
+Match operator.  
+Guard operator.    
+Only matches when a value applied onto _func_ evaluates to `true`.  
+Can only be used in match exprs and guard exprs.  
+```
+> match 3 | ? a even? -> a - 1 | ? a odd? -> a + 1 end
+4
+> def ? x odd? := 3
+3
+> def ? x odd? := 4
+CONTRACT: Received type "int" for var x but expected a value matching function odd?.
+```
+
+### `...`  
+_opdata:_ `0, no_args`  
+List match operator. Used only in match-exprs.  
+Matches a series of items consed together and returns them as a list.  
+```
+> match 1,2,3 | a, ... -> a end
+(1, 2, 3;)
+> match 1,2,3 | a, b, ... -> b, a; end
+((2, 3;), 1;)
+> match 1,2,3; | a, ...; -> a end
+(1, 2, 3;)
+> match 1,2,3; | a, ..., b; -> a, b; end
+((1, 2;), 3;)
+> match 1, (struct S (2,3;)), 4, 5; | a, (struct S (b, ...;)), c, ...; -> a, b, c; end
+(1, (2, 3;), (4, 5;);)
+```
+
+
+## Error handling
+
+### `try` _e1_ `catch` _err_ `with` _e2_ -> any  
+`e1 : expr, err : variable, e2 : expr`  
+Runs _e1_. If an exception is raised, calls _e2_ with the variable _err_ set to  
+an error struct of this form:
+```
+struct Error {list id|msg}
+``` 
+where `id` is the id of the error and `msg` is the error message.  
+
+_Example:_  
+```
+-- yields 2
+try 
+    5.0 / 0.0 
+catch err with
+    match err
+    | struct Error ("GENERIC",msg;) -> 1
+    | struct Error ("CONTRACT",msg;) -> 2
+    | struct Error (_,msg;) -> 3
+    end//
 ```

@@ -25,6 +25,10 @@ Builds a path out of the given path elements.
 Returns a list of strings like `ls` except now every element  
 has been build with _arg_ preceding it.  
 
+### `ls_rec` _arg_ -> _string_ _list_  
+`arg : string`  
+Recursively calls `ls_build` and returns a list of all files and directories under _arg_.  
+
 ### `cd2` _s_ -> _void_ | _error_  
 `s : string`  
 Only cds if the directory _s_ exists, else throws a `SYSTEM` exception.  
@@ -38,3 +42,11 @@ Prints the current directory.
 ### `catf` _f_ -> _void_  
 `f : string`  
 Pretty prints the contents of a file.  
+
+### `directory?` _f_ -> _bool_  
+`f : string`  
+Accesses the filesystem and returns whether _f_ is a directory.  
+
+### `file?` _f_ -> _bool_  
+`f : string`  
+Accesses the filesystem and returns whether _f_ is a file.  

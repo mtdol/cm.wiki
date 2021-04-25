@@ -131,3 +131,25 @@ _match lst_
 | `(i;)` when `i` > 0 -> random int between 0 and `i`  
 | `(n1, n2;)` when `n2` > `n1` -> random int between `n1` and `n2`  
 | `("seed", k;)` when `k` < 2^31 - 1 -> seeds the number generator with `k` and returns `void`  
+
+### `char_to_int` _c_ -> _int_  
+_opdata:_ `7, prefix`  
+`c : string`  
+Converts _c_ to its Unicode integer representation.  
+_c_ must be a single char  
+```
+-- good
+char_to_int "w"
+-- good
+char_to_int "今"
+-- bad
+char_to_int "water"
+-- bad
+char_to_int 3
+```
+
+### `int_to_char` _i_ -> _string_  
+_opdata:_ `7, prefix`  
+`i : int`  
+Converts Unicode integer _i_ to its string representation.  
+_i_ must be in the same range as prescribed by the [racket docs](https://docs.racket-lang.org/reference/characters.html#%28def._%28%28quote._~23~25kernel%29._integer-~3echar%29%29)  

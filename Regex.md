@@ -46,33 +46,4 @@ in racket regexp.
 Replaces all instances of _pattern_ in _input_ with _insert_.  
 
 Equivalent to [`regexp-replace*`](https://docs.racket-lang.org/reference/regexp.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._regexp-replace%2A%29%29)
-in racket regexp.  
-
-
-## Racket regexp interface
-
-### `regex` _args_ -> _bool_ | _string_ _list_ 
-_opdata:_ `7, prefix`  
-`args : list`  
-Calls racket regex functions.  
-
-_args_ :  
-`{list "regexp-match" | pattern | str}` ->  
-Returns `false` if the pattern could not be matched  
-else a list of match results.  
-
-`{list "regexp-match*" | pattern | str}` ->  
-Returns a list similar to the `regexp-match*` with the `#:match-select values` switch  
-in racket, else returns `false`.  
-
-`{list "regexp-match?" | pattern | str}` ->  
-Returns `true` if the pattern is matched, else `false`.  
-
-`{list "regexp-split" | pattern | str}` ->  
-Splits the _str_ by the _pattern_ and returns a list of matches.  
-
-`{list "regexp-replace" | pattern | str | insert}` ->  
-Replaces the first instance of _pattern_ in _str_ with _insert_.  
-
-`{list "regexp-replace*" | pattern | str | insert}` ->  
-Replaces all instances of _pattern_ in _str_ with _insert_.  
+in racket regexp.    

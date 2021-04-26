@@ -28,6 +28,16 @@ txt
 
 ```
 
+### `get_path_elements` _path_ -> _string_ _list_  
+`path : string`  
+Returns the elements of the given path string.  
+```
+> get_path_elements : "a"
+("a";)
+> get_path_elements : "a/b.txt"
+("a", "b.txt";)
+```
+
 ### `build_path` _elems_ -> _string_  
 `elems : list`  
 Builds a path out of the given path elements.  

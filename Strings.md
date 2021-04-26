@@ -38,7 +38,7 @@ Turns _ss_ into a single string.
 
 ### `string_replace` _str_ _targ_ _rep_ -> _string_  
 `str : string, targ : string, rep : string`  
-Replaces every instance of _targ_ with _rep_ in string _str_.
+Replaces every instance of _targ_ with _rep_ in string _str_.  
 ```
 > {: string_replace | "abcd" | "b" | "zz"}
 azzcd
@@ -54,3 +54,21 @@ Automatically string coerces the members of _vs_.
 > {: format | "a~1b~2c~1 | {list 1.0|2.0}}
 a1.0b2.0c1.0
 ```  
+
+### `string_split` _str_ _sep_ -> _string_ _list_  
+`str : string, sep : string`  
+Splits _str_ by the substring _sep_.  
+```
+> string_split:"a1bc1d1":"1"
+("a", "bc", "d", "";)
+> string_split:"a\\bc\\d":"\\"
+("a", "bc", "d";)
+```
+
+### `string_trim` _str_ -> _string_  
+`str : string`  
+Removes whitespace (`\s` in regex) from the beginning and end of _str_.  
+```
+> string_trim:" ab c\td\t "
+"ab c\td"
+```

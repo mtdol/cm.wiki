@@ -16,6 +16,18 @@ Only defined if the current system is unix.
 ### `path_separator` -> _string_  
 Returns `"\\"` if current system is windows else `"/"`.  
 
+### `get_extension` _file_ -> _string_  
+`file : string`  
+Returns the extension of the given file string.  
+```
+> get_extension:"a.txt"
+txt
+> get_extension:"f/a.b.txt"
+txt
+> get_extension:"f/a"
+
+```
+
 ### `build_path` _elems_ -> _string_  
 `elems : list`  
 Builds a path out of the given path elements.  

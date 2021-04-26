@@ -1,5 +1,12 @@
 ## Advanced Operators
 
+### `exit` _i_ -> (exits)  
+_opdata:_ `7, prefix`  
+`i : any`  
+Exits cm.  
+_i_ is used as the exit code as long as `i : int` and `0 <= i <= 255`.  
+Otherwise `1` is used as the exit code.  
+
 ### `index` _a1_ _a2_ -> _any_  
 _opdata:_ `7, prefix`  
 `a1 : string | list | hash | struct, a2 : any`  

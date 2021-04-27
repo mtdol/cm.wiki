@@ -105,9 +105,9 @@ The given path is presumed to be relative to the current directory
 unless an absolute path is given.  
 ```
 > expand_path:"~/d/f.txt"
-/home/myuser/d/f.txt
+"/home/myuser/d/f.txt"
 > cd ""
-/home/myuser/
+"/home/myuser/"
 > expand_path:"a.txt"
-/home/myuser/a.txt
+"/home/myuser/a.txt"
 ```  

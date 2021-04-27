@@ -16,6 +16,16 @@ Only defined if the current system is unix.
 ### `path_separator` -> _string_  
 Returns `"\\"` if current system is windows else `"/"`.  
 
+### `connect_path_elems` _elems_ -> _string_  
+`elems : string list`  
+Connects the given path elements with `path_separator`.  
+```
+> connect_path_elems : {list "a"}
+"a"
+> connect_path_elems : {list "a"|"b"|"f.txt"}
+"a/b/f.txt"
+```
+
 ### `get_extension` _file_ -> _string_  
 `file : string`  
 Returns the extension of the given file string.  
@@ -36,6 +46,20 @@ Returns the elements of the given path string.
 ("a";)
 > get_path_elements : "a/b.txt"
 ("a", "b.txt";)
+```
+
+### `get_path_to_file` _file_ -> _string_  
+`file : string`  
+Returns the path leading to _file_.  
+
+Does not access the filesystem.  
+```
+> get_path_to_file:"f.txt"
+""
+> get_path_to_file:"a/f.txt"
+"a"
+> get_path_to_file:"a/b/f.txt"
+"a/b"
 ```
 
 ### `build_path` _elems_ -> _string_  

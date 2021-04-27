@@ -72,3 +72,18 @@ Accesses the filesystem and returns whether _f_ is a directory.
 ### `file?` _f_ -> _bool_  
 `f : string`  
 Accesses the filesystem and returns whether _f_ is a file.  
+
+### `expand_path` _path_ -> _string_  
+`path : string`  
+Expands _path_ to an absolute form.  
+
+The given path is presumed to be relative to the current directory  
+unless an absolute path is given.  
+```
+> expand_path:"~/d/f.txt"
+/home/myuser/d/f.txt
+> cd ""
+/home/myuser/
+> expand_path:"a.txt"
+/home/myuser/a.txt
+```  

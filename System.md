@@ -31,11 +31,11 @@ Connects the given path elements with `path_separator`.
 Returns the extension of the given file string.  
 ```
 > get_extension:"a.txt"
-txt
+"txt"
 > get_extension:"f/a.b.txt"
-txt
+"txt"
 > get_extension:"f/a"
-
+""
 ```
 
 ### `get_path_elements` _path_ -> _string_ _list_  

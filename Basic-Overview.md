@@ -4,13 +4,10 @@
 ## Language form
 Substitute expr for any expression.
 
-All statements must end in the "dot" operator:
-Additionally `//` can be used as a more visible version of dot.
+All statements must end with the statement terminator `//`:
 ```
 -- Invalid
 let x := lam n := n + 1 in x:1
--- Valid
-let x := lam n := n + 1 in x:1.
 -- Valid
 let x := lam n := n + 1 in x:1//
 ```
@@ -90,36 +87,36 @@ Structs are discussed later.
 ## Basics and Assignment
 `def` is used to create global variables.
 ```
-> def x := 3.
-> x.
+> def x := 3
+> x
 3
 ```
 
 Private variables are declared with a leading underscore:
 ```
-def _x := 3.
+def _x := 3
 ```
 Private variables are only accessible in the module that they were declared.  
 
 Accessing variables before they have been defined yields an error:
 ```
-> x.
+> x
 UNDEFINED: Var x has not yet been defined.
 ```
 
 Local bindings can be created with the `let` keyword.
 ```
-> let x := 5 in x + 3.
+> let x := 5 in x + 3
 8
 ```
 
 Local bindings replace global bindings in local scope:
 ```
-> def z := 7.
+> def z := 7
 7
-> let z := 4 in z.
+> let z := 4 in z
 4
-> z.
+> z
 7
 ```
 
@@ -128,13 +125,13 @@ Local bindings replace global bindings in local scope:
 
 Bindings can be guarded, but will only be guarded for their first assignment
 ```
-> def int x := 3.0.
+> def int x := 3.0
 CONTRACT: Received type float for var x but expected int.
-> def int x := 3.
-> x.
+> def int x := 3
+> x
 3
-> def x := "hello".
-> x.
+> def x := "hello"
+> x
 hello
 ```
 
@@ -142,9 +139,9 @@ The guards are `int` `bool` `string` `float` `fun` `pair` `list`
 Additionally there are type questions available:  
 `int?` `bool?` `string?` `float?` `fun?` `pair?` `list?` `null?` `void?` `eof?`
 ```
-> int? 4.8.
+> int? 4.8
 false
-> list? null.
+> list? null
 true
 ```
 
@@ -162,7 +159,7 @@ let get_last :=
     defun _get_last_ n := match n | () -> () | h, () -> h | h,t -> _get_last_:t end  
 in 
     -- prints 3
-    @ get_last:(1,2,3;).
+    @ get_last:(1,2,3;)
 ```
 
 Variables of this form can be thought of as "local private" and should only be used in this manner.
@@ -182,10 +179,10 @@ The `cond` keyword is technically optional
 ```
 def odd? := lam int n :=
 | n % 2 = 0 -> false
-else true.
+else true
 
 -- prints "true"
-@ odd?:3.
+@ odd?:3
 ```
 ## match
 
@@ -198,29 +195,29 @@ def get_str := lam int i :=
     | 1 -> "one"
     | 2 -> "two"
     | _ -> "other number"
-    end.
+    end
 ```
 
 The `_` symbol is used as a wildcard.
 Variables can also be used with or without guards:
 ```
-> match 3,4; | float a, float b; -> a + b | int a, int b; -> a - b end.
+> match 3,4; | float a, float b; -> a + b | int a, int b; -> a - b end
 -1
 ```
 
 The `when` keyword can be used to add extra conditions to a match case
 ```
-> match 5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end.
+> match 5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end
 -5
-> match -5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end.
+> match -5 | int a when pos?:a -> -a | int a when not (pos?:a) -> 2*a end
 -10
 ```
 
 The `?` keyword can be used to add a custom guard to a given match variable.  
 ```
-> match 5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end.
+> match 5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end
 -5
-> match -5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end.
+> match -5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end
 -10
 ```
 
@@ -246,38 +243,38 @@ typedef label := list
 
 Struct instances can then be created using the `struct` keyword.
 ```
-typedef S := a,b;.
-struct S (4,5;).
+typedef S := a,b;
+struct S (4,5;)
 ```
 
 Struct contents can be accessed using the match keyword:
 ```
-> match struct S (4,5;) | struct S (a,b;) -> a + b end.
+> match struct S (4,5;) | struct S (a,b;) -> a + b end
 9
 ```
 
 Structs can also contain other structs:
 ```
-> match struct S ((struct S (3,2;)),5;) | struct S ((struct S (a,b;)),c;) -> a + b + c end.
+> match struct S ((struct S (3,2;)),5;) | struct S ((struct S (a,b;)),c;) -> a + b + c end
 10
 ```
 
 Also you can ask if something is a struct using the `struct?` keyword:
 ```
-> typedef S2 := a;.
-> struct? S 5.
+> typedef S2 := a;
+> struct? S 5
 false
-> struct? S (struct S (5,6;)).
+> struct? S (struct S (5,6;))
 true
-> struct? S (struct S2 (5;)).
+> struct? S (struct S2 (5;))
 false
 ```
 
 Structs can be compared with the "strong equality" operators `==` and `!==`, also known as `eqq` and `neqq`.
 ```
-> struct S (5,6;) == struct S (5,6;).
+> struct S (5,6;) == struct S (5,6;)
 true
-> struct S2 (5;) !== struct S (5,6;).
+> struct S2 (5;) !== struct S (5,6;)
 true
 ```
 
@@ -285,68 +282,68 @@ true
 Functions can be created with the `lambda` keyword, often shortened to `lam`.
 ```
 -- creates a function that adds one to its argument
-lam x := x + 1.
+lam x := x + 1
 ```
 
 Functions are applied to using the `apply` keyword, often shortened to `:`
 ```
-> (lam x := x + 1) apply 2.
+> (lam x := x + 1) apply 2
 3
 ```
 
 Lambdas can be assigned to variables to be used throughout a program:
 ```
-> def add2 := lam x := x + 2.
-> add2:5.
+> def add2 := lam x := x + 2
+> add2:5
 7
 ```
 
 Lambdas can be constructed without any arguments and then called with any value.
 ```
-def print5 := lam () := (@ 5) comma void.
+def print5 := lam () := (@ 5) comma void
 -- prints 5
-print5:().
+print5:()
 -- same
-print5:2.
+print5:2
 ```
 
 The keyword `:>` can be used to call a lambda with `()`
 ```
-> :>print5.
+> :>print5
 5
-> :> lam x := null? x.
+> :> lam x := null? x
 true
 ```
 
 Lambdas can be guarded with type notations:
 ```
-def add2 := lam int x := x + 2.
+def add2 := lam int x := x + 2
 -- contract exception
-add2:5.0.
+add2:5.0
 ```
 
 Lambdas remember the local context of when they were created:
 ```
 def add_to_3 := 
-    let v := 3 in lam x := x + v.
+    let v := 3 in lam x := x + v
     
 -- yields 8
-add_to_3:5.
+add_to_3:5
 ```
 
 Lambdas can be chained together:
 ```
-def add_both := lam x := lam y := x + y.
+def add_both := lam x := lam y := x + y
 
 -- yields a function
-add_both:4.
+add_both:4
 -- yields 6
-add_both:4:2.
+add_both:4:2
 ```
 
 This chaining of lambdas can be simplified with `,`
 ```
-def add_both := lam x, y := x + y.
+def add_both := lam x, y := x + y
 ```
 
 The `defun` keyword can be used to create a named function.  
@@ -369,24 +366,24 @@ lambda
 
 Examples:
 ```
-defun a1 x := x + 1.
-defun a2 (x, y) := x + y.
+defun a1 x := x + 1
+defun a2 (x, y) := x + y
 
 defun float_a2 
     (types ("int", "float";) x, types ("int", "float";) y) :=
-        float x + float y.
+        float x + float y
         
-defun print5 () := (@ 5) comma void.
+defun print5 () := (@ 5) comma void
 ```
 
 You can check whether something is a function using the `fun?` question and `fun` guard.
 ```
-> fun? lam x := x.
+> fun? lam x := x
 true
-> def fun_app := lam fun f, v := f:v.
-> fun_app : 3.
+> def fun_app := lam fun f, v := f:v
+> fun_app : 3
 CONTRACT: Received type int for var f but expected fun.
-> fun_app : (lam x := x - 1) : 3.
+> fun_app : (lam x := x - 1) : 3
 2
 ```
 
@@ -396,10 +393,10 @@ appl func list
 ```
 for example:
 ```
-> def cat3 := lam x,y,z := x$y$z.
+> def cat3 := lam x,y,z := x$y$z
 
 -- equivalent to "C":"B":"A":cat3
-> appl cat3 ("A", "B", "C";).
+> appl cat3 ("A", "B", "C";)
 ABC
 ```
 
@@ -411,18 +408,18 @@ types string_list var
 
 Examples:
 ```
-> def int x := 5.5.
+> def int x := 5.5
 CONTRACT: Received type float for var x but expected one of (int;).
-> def types ("int", "float";) x := 5.5.
+> def types ("int", "float";) x := 5.5
 5
-> def types ("int", "float";) x := "5.5".
+> def types ("int", "float";) x := "5.5"
 CONTRACT: Received type string for var x but expected one of (int, float;).
 
-> typedef S := types ("int","bool";) a, float b;.
+> typedef S := types ("int","bool";) a, float b;
 
-> struct S (true,4.5;).
+> struct S (true,4.5;)
 (struct S (true, 4.5;))
-> struct S (5.5, 4.5;).
+> struct S (5.5, 4.5;)
 GENERIC: Could not validate struct against type schema: ...
 ```
 
@@ -459,7 +456,7 @@ id:(space)main message
 
 for example:
 ```
-> 5.0 / 0.
+> 5.0 / 0
 CONTRACT: Divide by zero.
 
 > 6
@@ -473,7 +470,7 @@ The id represents the type of error and the message body is to be used in debugg
 ### Try Catch
 Exceptions can be caught with the try catch syntax:
 ```
-> try 5.0 / 0.0 catch err with 5.0 / 1.0.
+> try 5.0 / 0.0 catch err with 5.0 / 1.0
 5.0
 ```
 
@@ -493,7 +490,7 @@ catch err with
     | struct Error ("GENERIC",msg;) -> 1
     | struct Error ("CONTRACT",msg;) -> 2
     | struct Error (_,msg;) -> 3
-    end.
+    end
 ```
 
 ### Error keyword
@@ -503,10 +500,10 @@ where the first is the error id and the second is the base message.
 
 Examples:
 ```
-> error "my message".
+> error "my message"
 GENERIC: my message
 
-> error {list "MY_TYPE" | "my message"}.
+> error {list "MY_TYPE" | "my message"}
 MY_TYPE: my message
 ```
 
@@ -528,9 +525,9 @@ With `evalxp`, only a value is returned.
 ```
 > evalxp "4 + 1"
 5
-> eval "4 + 1."
+> eval "4 + 1//"
 (5;)
-> eval "5. 7."
+> eval "5// 7//"
 (5, 7;)
 ```
 
@@ -543,7 +540,7 @@ while e1 do e2
 The while loop will run the body expression e2 as long as the guard expr e1 evaluates to true.
 After running e2 for the final time, the while loop will yield `void`.
 ```
-> (def x := 3) comma while x < 7 do @ def x := x + 1.
+> (def x := 3) comma while x < 7 do @ def x := x + 1
 3
 4
 5
@@ -559,13 +556,13 @@ foreach guard in expr1 do expr2
 ```
 where `guard` is a match expression as expected for the `match` keyword.
 ```
-> foreach x in 1,2,3; do @ x+1.
+> foreach x in 1,2,3; do @ x+1
 2
 3
 4
 
-> typedef S := a,b;.
-> foreach struct S (a,b;), n in (struct S (1,2;), 3), (struct S ("a","b";), "c"); do @ n, b, a.
+> typedef S := a,b;
+> foreach struct S (a,b;), n in (struct S (1,2;), 3), (struct S ("a","b";), "c"); do @ n, b, a
 (3, 2, 1)
 (c, b, a)
 
@@ -577,11 +574,11 @@ A hashmap is created using the `make_hash` keyword.
 There are two types of hashmaps: mutable and immutable.
 Mutability is set using the argument to the `make_hash` constructor:
 ```
-> make_hash ().
+> make_hash ()
 immutable hash
-> make_hash ("immutable";).
+> make_hash ("immutable";)
 immutable hash
-> make_hash ("mutable";).
+> make_hash ("mutable";)
 mutable hash
 ```
 
@@ -589,39 +586,39 @@ Mappings are formed with the `hash_set` operator.
 For immutable hashes `hash_set` yields another hash with the new mapping added or updated.
 For mutable hashes `void` is returned and the mapping is made in the original hash:
 ```
-> hash_to_list : (hash_set (make_hash ("immutable";)) 3 4).
+> hash_to_list : (hash_set (make_hash ("immutable";)) 3 4)
 (3, 4;)
-> def x := make_hash ("mutable";).
-> (hash_set x 3 4).
-> hash_to_list : x.
+> def x := make_hash ("mutable";)
+> (hash_set x 3 4)
+> hash_to_list : x
 (3, 4;)
 ```
 
 Hash mappings can be referenced with the `hash_ref` keyword.
 ```
-> hash_ref (hash_set (make_hash ("immutable";)) 3 4) 3.
+> hash_ref (hash_set (make_hash ("immutable";)) 3 4) 3
 4
-> def x := make_hash ("mutable";).
-> (hash_set x 3 4).
-> hash_ref 3.
+> def x := make_hash ("mutable";)
+> (hash_set x 3 4)
+> hash_ref 3
 4
 ```
 
 If a mapping cannot be found then a HASHREF error is raised.
 ```
-> hash_ref x 5.
+> hash_ref x 5
 HASHREF: Could not find key 5 in hash.
 ```
 
 To subvert this error, the `hash_ref_check` keyword can be used.
 ```
-> hash_ref_check x 5 (lambda v := "sorry, I could not find " $ v $ " in the hash").
+> hash_ref_check x 5 (lambda v := "sorry, I could not find " $ v $ " in the hash")
 sorry, I could not find 5 in the hash
 ```
 
 To make this change of behavior automatic, the lambda can be passed into the hash constructor.
 ```
-def x := make_hash ("mutable", (lambda v := "sorry, I could not find " $ v $ " in the hash");).
+def x := make_hash ("mutable", (lambda v := "sorry, I could not find " $ v $ " in the hash");)
 > hash_ref x 5
 sorry, I could not find 5 in the hash
 ```
@@ -629,13 +626,13 @@ sorry, I could not find 5 in the hash
 To ask if a value is a hash, use the `hash?` keyword.
 To ask if a value is a mutable hash, use the `mutable_hash?` keyword.
 ```
-> hash? 5.
+> hash? 5
 false
-> hash? x.
+> hash? x
 true
-> mutable_hash? x.
+> mutable_hash? x
 true
-> mutable_hash? (make_hash ()).
+> mutable_hash? (make_hash ())
 false
 ```
 
@@ -643,23 +640,23 @@ To get all of the keys (in no particular order) in a hashmap as a list use the `
 To get all of the values in a hashmap as a list use the `hash_values` keyword.
 To get the entire hashmap in list format where the list is of form ((key1, value1), (key2, value2), ...;) use the `hash_to_list` keyword
 ```
-> def x := make_hash ("mutable";).
-> (hash_set x 3 5) comma (hash_set x true false).
-> hash_keys x.
+> def x := make_hash ("mutable";)
+> (hash_set x 3 5) comma (hash_set x true false)
+> hash_keys x
 (true, 3;)
-> hash_values x.
+> hash_values x
 (5, false;)
-> hash_to_list x.
+> hash_to_list x
 ((3, 5), (true, false);)
 ```
 
 To make hash construction easier there are two utility functions in `std.cm` called `list_to_hash` and `list_to_mutable_hash`
 ```
-> list_to_hash : ((3,5), (true, false);).
+> list_to_hash : ((3,5), (true, false);)
 immutable hash
-> list_to_mutable_hash : ((3,5), (true, false);).
+> list_to_mutable_hash : ((3,5), (true, false);)
 mutable hash
-> let h := list_to_hash : ((3,5), (true, false);) in hash_to_list h.
+> let h := list_to_hash : ((3,5), (true, false);) in hash_to_list h
 ((3, 5), (true, false);)
 ```
 
@@ -667,31 +664,31 @@ mutable hash
 The `index` keyword is used to reference elements of lists, strings, and hashes.
 `index` with one arg means a simple reference
 ```
-> index "abcd" 1.
+> index "abcd" 1
 b
-> index (1,2,3,4;) 1.
+> index (1,2,3,4;) 1
 2
-> index (hash_set (make_hash ()) 1 3) 1.
+> index (hash_set (make_hash ()) 1 3) 1
 3
 ```
 
 Index with a list of two elements means a slice (list and string only)
 ```
-> index "abcd" (1,3;).
+> index "abcd" (1,3;)
 bc
-> index (1,2,3,4;) (1,3;).
+> index (1,2,3,4;) (1,3;)
 (2,3;)
-> index (hash_set (make_hash ()) 1 3) (1,3;).
+> index (hash_set (make_hash ()) 1 3) (1,3;)
 HASHREF: Could not find key (1, 3;) in hash.
 ```
 
 Index can also be called using the `::` infix keyword:
 ```
-> "abcd"::1.
+> "abcd"::1
 b
-> (1,2,3,4;)::1.
+> (1,2,3,4;)::1
 2
-> (hash_set (make_hash ()) 1 3)::1.
+> (hash_set (make_hash ()) 1 3)::1
 3
 ```
 
@@ -807,15 +804,15 @@ There are a number of features to use or manipulate the system in cm.
 
 `ls` returns the contents of a directory as a list.
 ```
-> ls ".".
+> ls "."
 (f.txt, dr, a.c;)
 > -- we can use the utility function pprint (pretty print) from std.cm to print the list
-> (ls "."):pprint.
+> (ls "."):pprint
 f.txt
 dr
 a.c
 > -- we can also use the utility function "lsc" (list current) as a shorthand for this
-> :>lsc.
+> :>lsc
 f.txt
 dr
 a.c
@@ -823,50 +820,50 @@ a.c
 
 `cd` is used with a "" arg to display the working directory, and with a longer arg to change it.
 ```
-> cd "".
+> cd ""
 /home/usr/dir/
-> cd "cm".
-> cd "".
+> cd "cm"
+> cd ""
 /home/usr/dir/cm/
 > -- we can use the utility function "cdc" to mean cd ""
-> :>cdc.
+> :>cdc
 /home/usr/dir/cm/
 ```
 
 `rm` is used to delete a file or directory
 ```
-> writestrf "" "f.txt".
-> rm "f.txt".
+> writestrf "" "f.txt"
+> rm "f.txt"
 ```
 `mkdir` is used to create a directory
 ```
-> mkdir "f".
+> mkdir "f"
 ```
 `cp` is used to copy a file or directory
 ```
-> cp "f.txt" "f/g.txt".
+> cp "f.txt" "f/g.txt"
 ```
 `mv` is used to move a file or directory
 ```
-> mv "f.txt" "f2.txt".
+> mv "f.txt" "f2.txt"
 ```
 `file_exists?` yields true if the file exists, else false
 ```
-> file_exists? "f.txt".
+> file_exists? "f.txt"
 true
 ```
 `dir_exists?` yields true if the directory exists, else false
 ```
-> dir_exists? "f".
+> dir_exists? "f"
 true
 ```
 
 `getlinesf` yields the lines in a file as a list of strings
 ```
-> getlinesf "f.txt".
+> getlinesf "f.txt"
 ("line 1", "this is line 2", "final line";)
 > -- the utility func "catf" will pretty print the file for us
-> catf:"f.txt".
+> catf:"f.txt"
 line1
 this is line 2
 final line
@@ -874,27 +871,27 @@ final line
 `writestrf` writes the given string to the given file while displaying `\n` as newline.
 `writestrf` will replace the file if it already exists.
 ```
-> writestrf "ab\nc" "f.txt".
-> getlinesf "f.txt".
+> writestrf "ab\nc" "f.txt"
+> getlinesf "f.txt"
 ("ab", "c";)
 ```
 
 `appendstrf` is just like `writestrf` except it will append to the file if it already exists
 ```
-> writestrf "ab\nc" "f.txt".
+> writestrf "ab\nc" "f.txt"
 > appendstrf "d\nef" "f.txt"
-> getlinesf "f.txt".
+> getlinesf "f.txt"
 ("ab", "cd", "ef";)
 ```
 
 `system` runs a command to `sh` (linux) or `cmd` (windows) and returns true if successful else false.
 ```
-> system "vim *".
+> system "vim *"
 true
 ```
 `sysres` will run a system command and yield the output as a string
 ```
-> sysres "date".
+> sysres "date"
 Thu Mar 18 01:05:30 EDT 2021
 ```
 
@@ -905,7 +902,7 @@ There are 3 possible options:
 match system_type
 | a when a = "macosx" or a = "unix" -> system ("rm "$"f.txt")
 | "windows" -> system ("del "$"f.txt")
-end.
+end
 ```
 
 ## IO
@@ -927,7 +924,7 @@ def fact := lam int n :=
     else n * (fact:(n - 1))//
     
 -- prints 24
-@ fact:4.
+@ fact:4//
 
 --------------------------------
 
@@ -936,9 +933,9 @@ def max := lam int n1, int n2 :=
     if n1 > n2 then n1 else n2//
 
 -- prints 7
-@ {: max | 4 | 7}.
+@ {: max | 4 | 7}//
 -- still prints 7
-@ {: max | 7 | 4}.
+@ {: max | 7 | 4}//
 
 
 --------------------------------
@@ -952,13 +949,13 @@ def get_last := lam list lst :=
     end//
    
 -- prints 7
-@ get_last:{list 3|5|7}.
+@ get_last:{list 3|5|7}//
 
 -- prints 3
-@ get_last:{list 3}.
+@ get_last:{list 3}//
 
 -- throws error
-@ get_last:{list}.
+@ get_last:{list}//
 
 
 --------------------------------
@@ -970,15 +967,15 @@ defun print_range (int r1, int r2) :=
         while _ != r2 - 1 do @ set _ := _ + 1//
 
 -- prints nothing
-{: print_range | 4 | 4}.
+{: print_range | 4 | 4}//
 -- prints 4 5 6 7
-{: print_range | 4 | 8}.
+{: print_range | 4 | 8}//
 
 
 --------------------------------
 
 -- types valid for btree
-def b_types := {list "struct Bn" | "struct Leaf"}.
+def b_types := {list "struct Bn" | "struct Leaf"}//
 
 -- creates binary tree node schema
 typedef Bn := 
@@ -987,10 +984,10 @@ typedef Bn :=
     types b_types right;//
     
 -- creates leaf schema (notice no args to type constructor)
-typedef Leaf := ().
+typedef Leaf := ()//
 
 -- simple binary node (parens are necessary around sub struct constructors for syntax reasons)
-def b1 := struct Bn {list 5 | struct Leaf () | struct Leaf ()}.
+def b1 := struct Bn {list 5 | struct Leaf () | struct Leaf ()}//
 -- another with a deeper subtree
 def b2 := 
     struct Bn {list
@@ -1006,12 +1003,12 @@ defun bn_height (types b_types n) :=
     | struct Leaf () -> 1 
     | struct Bn (_, left, right;) ->
         1 + appl max ((bn_height:left), (bn_height:right);)
-    end.
+    end//
 
 -- prints 2
-@ bn_height:b1.
+@ bn_height:b1//
 -- prints 3
-@ bn_height:b2.
+@ bn_height:b2//
 -- prints 1
-@ bn_height:(struct Leaf ()).
+@ bn_height:(struct Leaf ())//
 ```

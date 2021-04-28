@@ -158,6 +158,11 @@ _aliases:_ `minus`
 `a1 : int | float`  
 Negative.
 
+### `not` _a1_ -> _bool_  
+_opdata:_ `7, prefix`    
+`a1 : bool`  
+Logical negation.  
+
 
 ## Type Operators
 

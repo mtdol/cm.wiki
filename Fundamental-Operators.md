@@ -105,19 +105,19 @@ function sub3
 ## Conditional
 
 ### `then` _a1_ -> any  
-`_a1_ : any`  
+`a1 : any`  
 Yields _a1_.  
 
 Only usable in `if` expressions.  
 
 ### `else` _a1_ -> any  
-`_a1_ : any`  
+`a1 : any`  
 Yields _a1_.
 
 Only usable in `case` or `if` expressions.   
 
 ### `if` _a1_ _a2_ _a3_ -> any  
-`_a1_ : any, _a2_ : then, _a3_ : else`  
+`a1 : any, a2 : then, a3 : else`  
 if _a1_ then _a2_ else _a3_.  
 ```
 > if true then 1 else 2
@@ -126,8 +126,7 @@ if _a1_ then _a2_ else _a3_.
 2
 ```
 
-### `|` _a1_ `->` _a2_ _a3_ -> any
-_aliases:_ `case`  
+### `|` _a1_ `->` _a2_ _a3_ -> any  
 `a1 : bool, a2 : any, a3 : case | else`  
 Case expression.  
 

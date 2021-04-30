@@ -15,25 +15,41 @@ lambda types {number} x := pos?:x.
 `v : any`  
 Returns `true` if _v_ is an int or float else `false`.   
 
-### `add` _n1_ _n2_ -> _int_ | _float_  
+### `func.add` _n1_ _n2_ -> _int_ | _float_  
 `type n1 = n2 : int | float`  
 _n1_ + _n2_.  
 
-### `sub` _n1_ _n2_ -> _int_ | _float_  
+### `func.sub` _n1_ _n2_ -> _int_ | _float_  
 `type n1 = n2 : int | float`  
 _n1_ - _n2_.  
 
-### `mult` _n1_ _n2_ -> _int_ | _float_  
+### `func.mult` _n1_ _n2_ -> _int_ | _float_  
 `type n1 = n2 : int | float`  
 _n1_ * _n2_.  
 
-### `div` _n1_ _n2_ -> _float_  
+### `func.div` _n1_ _n2_ -> _float_  
 `n1 : float, n2 : float`  
 _n1_ / _n2_.  
 
-### `exp` _n1_ _n2_ -> _int_ | _float_  
+### `func.exp` _n1_ _n2_ -> _int_ | _float_  
 `type n1 = n2 : int | float`  
 _n1_ ^ _n2_.  
+
+### `func.and` _b1_ _b2_ -> _bool_  
+`b1 : bool, b2 : bool`  
+_b1_ and _b2_.  
+
+### `func.or` _b1_ _b2_ -> _bool_  
+`b1 : bool, b2 : bool`  
+_b1_ or _b2_.  
+
+### `func.xor` _b1_ _b2_ -> _bool_  
+`b1 : bool, b2 : bool`  
+_b1_ xor _b2_.  
+
+### `func.not` _b_ -> _bool_  
+`b : bool`  
+not _b_.  
 
 ### `add1` _n_ -> _int_ | _float_  
 `n : int | float`  
@@ -130,6 +146,14 @@ Converts _v_ to bool.
 ### `to_string` _v_ -> _string_  
 `v : any`  
 Converts _v_ to string.  
+
+### `func.head` _v_ -> _any_  
+`v : pair`  
+Gets the `head` of _v_.  
+
+### `func.tail` _v_ -> _any_  
+`v : pair`  
+Gets the `tail` of _v_.  
 
 ### `car` _v_ -> _any_  
 `v : pair`  

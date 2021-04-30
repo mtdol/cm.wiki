@@ -6,135 +6,113 @@ _opdata:_ `0, infix`
 Runs _a1_, discards the results then returns _a2_.
 
 ### `,` _a1_ _a2_ -> _pair_  
-_opdata:_ `1, infix`  
-_aliases:_ `cons`    
+_opdata:_ `1, infix`    
 `a1 : any, a2 : any`  
 Constructs a pair from _a1_ and _a2_.
 
-### `&` _a1_ _a2_ -> _bool_  
+### `and` _a1_ _a2_ -> _bool_  
 _opdata:_ `2, infix`  
-_aliases:_ `and`    
 `a1 : bool , a2 : bool`  
 Logical and.
 
-### `||` _a1_ _a2_ -> _bool_  
-_opdata:_ `2, infix`  
-_aliases:_ `or`    
+### `or` _a1_ _a2_ -> _bool_  
+_opdata:_ `2, infix`   
 `a1 : bool, a2 : bool`  
 Logical or.
 
 ### `xor` _a1_ _a2_ -> _bool_  
-_opdata:_ `2, infix`      
+_opdata:_ `2, infix`   
 `a1 : bool, a2 : bool`  
-Logical xor.
+Logical xor.  
 
 ### `$` _a1_ _a2_ -> _string_  
-_opdata:_ `2, infix`  
-_aliases:_ `cat`         
+_opdata:_ `2, infix`        
 `a1 : any, a2 : any`  
 String concatenation. Implicitly coerces both arguments into strings before appending.
 
 ### `>` _a1_ _a2_ -> _bool_  
-_opdata:_ `3, infix`  
-_aliases:_ `gt`         
+_opdata:_ `3, infix`        
 `type a1 = a2 : int | float`  
 Greater than.
 
 ### `<` _a1_ _a2_ -> _bool_    
-_opdata:_ `3, infix`  
-_aliases:_ `lt`         
+_opdata:_ `3, infix`        
 `type a1 = a2 : int | float`  
 Less than.
 
 ### `>=` _a1_ _a2_ -> _bool_   
-_opdata:_ `3, infix`  
-_aliases:_ `ge`         
+_opdata:_ `3, infix`   
 `type a1 = a2 : int | float`  
 Greater than or equal to.
 
 ### `<=` _a1_ _a2_ -> _bool_  
-_opdata:_ `3, infix`  
-_aliases:_ `le`         
+_opdata:_ `3, infix`        
 `type a1 = a2 : int | float`  
 Less than or equal to.
 
 ### `=` _a1_ _a2_ -> _bool_  
-_opdata:_ `3, infix`  
-_aliases:_ `equal, equals`         
+_opdata:_ `3, infix`      
 `type a1 = a2 : int | float`  
 Number equality.
 
 ### `!=` _a1_ _a2_ -> _bool_   
-_opdata:_ `3, infix`  
-_aliases:_ `not_equal, neq`         
+_opdata:_ `3, infix`     
 `type a1 = a2 : int | float`  
 Number inequality.
 
 ### `==` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`  
-_aliases:_ `eqq`         
 `a1 : any, a2 : any`  
 General equality.  
-This operator will work for all language constructs,
-not just numbers.
+This operator will work for all language constructs, not just numbers.  
 
 ### `!==` _a1_ _a2_ -> _bool_  
-_opdata:_ `3, infix`  
-_aliases:_ `neqq`         
+_opdata:_ `3, infix`       
 `a1 : any, a2 : any`   
 General inequality.
 
 ### `+` _a1_ _a2_ -> _int_ | _float_  
 _opdata:_ `4, infix`  
-_aliases:_ `plus`    
 `type a1 = a2 : int | float`  
 Addition.
 
 ### `-` _a1_ _a2_ -> _int_ | _float_  
 _opdata:_ `4, infix`  
-_aliases:_ `minus`    
 `type a1 = a2 : int | float`  
 Subtraction.
 
 ### `*` _a1_ _a2_ -> _int_ | _float_  
 _opdata:_ `5, infix`  
-_aliases:_ `star`    
 `type a1 = a2 : int | float`  
 Multiplication.
 
 ### `/` _a1_ _a2_ -> _float_  
 _opdata:_ `5, infix`  
-_aliases:_ `slash`    
 `a1 : float, a2 : float`  
 Division.
 
 ### `%` _a1_ _a2_ -> _int_  
 _opdata:_ `5, infix`  
-_aliases:_ `mod`    
 `a1 : int, a2 : int`  
 Modulo.
 
 ### `^` _a1_ _a2_ -> _int_ | _float_ 
 _opdata:_ `6, infix`  
-_aliases:_ `carret`    
 `type a1 = a2 : int | float`  
 Exponentiation.
 
 ### `::` _a1_ _a2_ -> _any_  
-_opdata:_ `6, infix`  
-_aliases:_ `appindex`    
+_opdata:_ `6, infix`    
 `a1 : hash | list | string, a2 : int | int list | any`  
 Applies `index` _a1_ _a2_.
 
 ### `:` _a1_ _a2_ -> _any_  
 _opdata:_ `6, infix`  
-_aliases:_ `apply`    
 `a1 : fun, a2 : any`  
 Function application.
 
 ### `:>` _f_ -> _any_  
 _opdata:_ `7, prefix`  
-_aliases:_ `appnull`  
 `f : fun`  
 Equivalent to `f:()`.  
 Useful for application onto functions that take no arguments.  
@@ -148,13 +126,11 @@ Useful for application onto functions that take no arguments.
 
 ### `+` _a1_ -> _int_ | _float_  
 _opdata:_ `7, prefix`  
-_aliases:_ `plus`    
 `a1 : int | float`  
 Positive.
 
 ### `-` _a1_ -> _int_ | _float_  
-_opdata:_ `7, prefix`  
-_aliases:_ `minus`    
+_opdata:_ `7, prefix`   
 `a1 : int | float`  
 Negative.
 

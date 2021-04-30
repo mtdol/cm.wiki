@@ -70,7 +70,7 @@ converts `module_string` into a filename, and imports it with the given `prefix`
 
 _Example:_
 ```
-> load {list "std_"|"std_lib::std.cm"}
-> std_add1:3
+> load {list "std."|"std_lib::std.cm"}
+> std.add1:3
 4
 ```

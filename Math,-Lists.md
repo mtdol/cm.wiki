@@ -91,35 +91,35 @@ Asks `int? v`.
 `v : any`  
 Asks `float? v`.  
 
-### `is_bool?` _v_ -> _bool_  
+### `func.bool?` _v_ -> _bool_  
 `v : any`  
 Asks `bool? v`.  
 
-### `is_string?` _v_ -> _bool_  
+### `func.string?` _v_ -> _bool_  
 `v : any`  
 Asks `string? v`.  
 
-### `is_list?` _v_ -> _bool_  
+### `func.list?` _v_ -> _bool_  
 `v : any`  
 Asks `list? v`.  
 
-### `is_pair?` _v_ -> _bool_  
+### `func.pair?` _v_ -> _bool_  
 `v : any`  
 Asks `pair? v`.  
 
-### `is_eof?` _v_ -> _bool_  
+### `func.eof?` _v_ -> _bool_  
 `v : any`  
 Asks `eof? v`.  
 
-### `is_void?` _v_ -> _bool_  
+### `func.void?` _v_ -> _bool_  
 `v : any`  
 Asks `void? v`.  
 
-### `is_fun?` _v_ -> _bool_  
+### `func.fun?` _v_ -> _bool_  
 `v : any`  
 Asks `fun? v`.  
 
-### `is_struct?` _label_ _v_ -> _bool_  
+### `func.struct?` _label_ _v_ -> _bool_  
 `label : string, v : any`  
 Asks `struct? (var label) v`.  
 

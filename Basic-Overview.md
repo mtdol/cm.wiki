@@ -166,11 +166,11 @@ Variables of this form can be thought of as "local private" and should only be u
 
 
 ## cond
-`cond` and `match` both make use of the `case` keyword (also written `|`.)
+`cond` and `match` both make use of the `|` keyword.  
 
 `cond` is used to provide a generalized `if` expression with an arbitrary number of conditions:
 ```
-> cond case false -> "wrong" case 3 = 4 -> "also wrong" else "I guess I will have to do.".
+> cond | false -> "wrong" | 3 = 4 -> "also wrong" else "I guess I will have to do.".
 I guess I will have to do.
 ```
 Every cond expr must end in an else clause that will be run if all other cases turn out to be false.
@@ -270,7 +270,7 @@ true
 false
 ```
 
-Structs can be compared with the "strong equality" operators `==` and `!==`, also known as `eqq` and `neqq`.
+Structs can be compared with the "strong equality" operators `==` and `!==`.  
 ```
 > struct S (5,6;) == struct S (5,6;)
 true
@@ -285,9 +285,9 @@ Functions can be created with the `lambda` keyword, often shortened to `lam`.
 lam x := x + 1
 ```
 
-Functions are applied to using the `apply` keyword, often shortened to `:`
+Functions are applied to using the apply keyword `:`  
 ```
-> (lam x := x + 1) apply 2
+> (lam x := x + 1) : 2
 3
 ```
 

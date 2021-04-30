@@ -83,11 +83,11 @@ _n_ % 2 = 0.
 `n : int`  
 _n_ % 2 = 1.  
 
-### `is_int?` _v_ -> _bool_  
+### `func.int?` _v_ -> _bool_  
 `v : any`  
 Asks `int? v`.  
 
-### `is_float?` _v_ -> _bool_  
+### `func.float?` _v_ -> _bool_  
 `v : any`  
 Asks `float? v`.  
 

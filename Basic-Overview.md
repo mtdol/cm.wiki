@@ -120,8 +120,28 @@ Local bindings replace global bindings in local scope:
 7
 ```
 
+Another form `param` exists to create parameters.  
+```
+> param x := 3 in x + 1
+4
+```
+The difference between `param` and `let` is that the parameter will continue to apply,  
+even when inside of the application of a function.  
+```
+> defun f () := y + 1
+> :>f
+UNDEFINED: Var y has not yet been defined.
+> let y := 3 in :>f
+UNDEFINED: Var y has not yet been defined.
+> param y := 3 in :>f
+4
+```
+
+Additionally, unlike `def` and similar to `let`, `param` bindings are only valid within their own scope.  
+The parameter will only have its value within the scope defined by the `in`.  
 
 
+## Guards
 
 Bindings can be guarded, but will only be guarded for their first assignment
 ```
@@ -144,26 +164,6 @@ false
 > list? null
 true
 ```
-
-### Local Recursive Vars
-To create a local recursive function, use a global binding of the following form:
-```
-defun _id_ args := ...
--- or alternatively
-def _id_ := lambda args := ...
-```
-
-For example:
-```
-let get_last :=
-    defun _get_last_ n := match n | () -> () | h, () -> h | h,t -> _get_last_:t end  
-in 
-    -- prints 3
-    @ get_last:(1,2,3;)
-```
-
-Variables of this form can be thought of as "local private" and should only be used in this manner.
-
 
 ## cond
 `cond` and `match` both make use of the `|` keyword.  

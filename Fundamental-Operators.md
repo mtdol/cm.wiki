@@ -89,8 +89,8 @@ The parameter will only have its value within the scope defined by the `in`.
 
 The order of evaluation when determining the value of a variable is:
 1. Check local context
-2. Check parameters
-3. Check global context
+2. Check global context
+3. Check parameters
 
 So the following examples yield:
 ```
@@ -98,7 +98,7 @@ So the following examples yield:
 3
 > def x := 4
 > param x := 2 in x
-2
+4
 ```
 
 ### `lambda` _guard_ _label_ `:=` _e_ -> fun  

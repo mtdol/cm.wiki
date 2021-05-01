@@ -2,6 +2,28 @@
 
 ## Basic
 
+### `lambda` _guard_ _label_ `:=` _e_ -> fun  
+`guard : guard_expr, label : variable, e : expr`  
+Returns an anonymous function.  
+```
+> (lambda x := x + 1):5
+6
+> def add1 := lambda x := x + 1
+> add1
+lambda
+> add1:3
+4
+```  
+
+Multiple lambdas can be chained together with `,`
+```
+> (lambda x,y,z := x - y - z):3:4:5
+-6
+> -- equivalent
+> (lambda x := lambda y := lambda z := x - y - z):3:4:5
+-6
+```
+
 ### `def` _guard_ _label_ `:=` _v_ -> any
 `guard : guard_expr, label : variable, v : any`  
 Creates a global binding from _label_ to _v_, as long as _v_ satisfies the _guard_.  
@@ -60,6 +82,8 @@ def v := 3//
 set v := 4//
 ```
 
+
+
 ### `let` _guard_ _label_ `:=` _v_ in _e_ -> any  
 `guard : guard_expr, label : variable, v : any, e : expr`  
 Assigns _v_ to _label_ and uses it as a local variable to compute _e_.  
@@ -117,38 +141,52 @@ Raises an `UNDEFINED` exception if the parameter cannot be found.
 2
 ```  
 
-### `lambda` _guard_ _label_ `:=` _e_ -> fun  
-`guard : guard_expr, label : variable, e : expr`  
-Returns an anonymous function.  
-```
-> (lambda x := x + 1):5
-6
-> def add1 := lambda x := x + 1
-> add1
-lambda
-> add1:3
-4
-```  
-
-Multiple lambdas can be chained together with `,`
-```
-> (lambda x,y,z := x - y - z):3:4:5
--6
-> -- equivalent
-> (lambda x := lambda y := lambda z := x - y - z):3:4:5
--6
-```
 
 ### `defun` _func_label_ (_guard_ _arg_label_, ...) `:=` _e_ -> fun  
 `guard : guard_expr, func_label : variable, arg_label : variable, e : expr`  
-Creates a named function.  
+Creates a named function and binds it globaly.  
 _func_label_ is the name and the _arg_labels_ are the arguments.  
+The name of the function is used when debugging, and effects the to_string.  
 ```
 > defun sub3 (int x, int y, int z) := x - y - z
 > sub3
 function sub3
 > sub3:3:4:5
 -6
+```
+
+### `letrec` _func_label_ (_guard_ _arg_label_, ...) `:=` _body_e_ `in` _in_e_ -> _any_  
+`guard : guard_expr, func_label : variable, arg_label : variable, body_e : expr, in_e : expr`  
+Creates a named function as a parameter.  
+Unlike with `let`, the function can refer to itself, allowing recursion and mutual recursion.    
+
+Equivalent to:  
+```
+param `func_label` := lambda `args` := `body_e` in `in_e`
+```
+except that `letrec` names its function for debug purposes similar to `defun`.  
+
+Since function created is a parameter, it can be referenced with `get_param`.  
+```
+-- prints 4 3 2 1
+letrec f (int x) :=
+  | x = 0 -> void
+  else f:(@ sub1:x)
+in f:4//
+
+-- prints 1, -2, 3, -4
+letrec print_pos (list vs) :=
+  match vs
+  | () -> void
+  | v, vs -> (@v) comma print_neg:vs
+  end
+in letrec print_neg (list vs) :=
+  match vs
+  | () -> void
+  | v, vs -> (@ -v) comma print_pos:vs
+  end
+in
+  print_pos:{: range | 1 | 5}//
 ```
 
 ## Conditional

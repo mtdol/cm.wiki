@@ -68,6 +68,39 @@ Assigns _v_ to _label_ and uses it as a local variable to compute _e_.
 4
 ```
 
+### `param` _guard_ _label_ `:=` _v_ in _e_ -> any  
+`guard : guard_expr, label : variable, v : any, e : expr`  
+Creates a parameter.  
+
+The difference between `param` and `let` is that the parameter will continue to apply,  
+even when inside of the application of a function.  
+```
+> defun f () := y + 1
+> :>f
+UNDEFINED: Var y has not yet been defined.
+> let y := 3 in :>f
+UNDEFINED: Var y has not yet been defined.
+> param y := 3 in :>f
+4
+```
+
+Additionally, unlike `def` and similar to `let`, `param` bindings are only valid within their own scope.  
+The parameter will only have its value within the scope defined by the `in`.  
+
+The order of evaluation when determining the value of a variable is:
+1. Check local context
+2. Check parameters
+3. Check global context
+
+So the following examples yield:
+```
+> let x := 3 in param x := 2 in x
+3
+> def x := 4
+> param x := 2 in x
+2
+```
+
 ### `lambda` _guard_ _label_ `:=` _e_ -> fun  
 `guard : guard_expr, label : variable, e : expr`  
 Returns an anonymous function.  

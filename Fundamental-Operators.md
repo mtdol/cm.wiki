@@ -101,6 +101,22 @@ So the following examples yield:
 4
 ```
 
+### `get_param` _label_ -> any  
+`label : variable`  
+Explicitly references the given parameter.  
+Raises an `UNDEFINED` exception if the parameter cannot be found.  
+```
+> def x := 3
+> param x := 2 in x
+3
+> param x := 2 in get_param x
+2
+> let x := 4 in param x := 2 in x
+4
+> let x := 4 in param x := 2 in get_param x
+2
+```  
+
 ### `lambda` _guard_ _label_ `:=` _e_ -> fun  
 `guard : guard_expr, label : variable, e : expr`  
 Returns an anonymous function.  

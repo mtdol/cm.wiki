@@ -3,7 +3,7 @@
 ## Basic
 
 ### `def` _guard_ _label_ `:=` _v_ -> any
-`guard : guard_expr, _label_ : variable, _v_ : any`  
+`guard : guard_expr, label : variable, v : any`  
 Creates a global binding from _label_ to _v_, as long as _v_ satisfies the _guard_.  
 If _label_ is already bound, then `def` creates a fresh binding.  
 

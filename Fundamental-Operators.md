@@ -158,11 +158,25 @@ function sub3
 ### `letrec` _func_label_ (_guard_ _arg_label_, ...) `:=` _body_e_ `in` _in_e_ -> _any_  
 `guard : guard_expr, func_label : variable, arg_label : variable, body_e : expr, in_e : expr`  
 Creates a named function as a parameter.  
-Unlike with `let`, the function can refer to itself, allowing recursion and mutual recursion.    
+Unlike with `let`, the function can refer to itself, allowing recursion and mutual recursion.  
 
-Equivalent to:  
+The parameter is auto `let`'d in the `in` expr for convenience.  
+
 ```
-param `func_label` := lambda `args` := `body_e` in `in_e`
+letrec `func_label` `args` :=
+  `body_e`
+in 
+  `in_e`//
+```
+is equivalent to:  
+```
+param `func_label` := 
+  lambda `args` :=
+   `body_e` 
+in 
+  let `func_label` := get_param `func_label` 
+  in
+    `in_e`//
 ```
 except that `letrec` names its function for debug purposes similar to `defun`.  
 

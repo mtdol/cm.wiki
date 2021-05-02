@@ -189,6 +189,31 @@ in
   print_pos:{: range | 1 | 5}//
 ```
 
+### `letaux` _func_label_ (`|` _guard_ _arg_label_ `:=` _arg_e_) ... `in` _in_e_ -> _any_  
+`guard : guard_expr, func_label : variable, arg_label : variable, arg_e : expr, in_e : expr`  
+Creates a named function with every parameter's initial value set to the corresponding _arg_e_.  
+
+```
+letaux f
+| list vs := {list 1|2|3}
+| list acc := {list}
+in
+  match vs
+  | () -> reverse:acc
+  | v, vs -> f:vs:(v+1, acc)
+  end//
+```
+is short-hand for:
+```
+letrec f (list vs, list acc) :=
+  match vs
+  | () -> reverse:acc
+  | v, vs -> f:vs:(v+1, acc)
+  end
+in
+  f:{list 1|2|3}:{list}//
+``` 
+
 ## Conditional
 
 ### `then` _a1_ -> any  

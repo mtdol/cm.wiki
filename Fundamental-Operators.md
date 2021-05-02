@@ -159,8 +159,9 @@ function sub3
 `guard : guard_expr, func_label : variable, arg_label : variable, body_e : expr, in_e : expr`  
 Creates a named function as a parameter.  
 Unlike with `let`, the function can refer to itself, allowing recursion and mutual recursion.  
+Since the function created is a parameter, it can be referenced with `get_param`.  
 
-The parameter is auto `let`'d in the `in` expr for convenience.  
+The parameterized function is auto `let` bound in the `in` expr for convenience.  
 
 ```
 letrec `func_label` `args` :=
@@ -180,7 +181,8 @@ in
 ```
 except that `letrec` names its function for debug purposes similar to `defun`.  
 
-Since function created is a parameter, it can be referenced with `get_param`.  
+
+Examples:  
 ```
 -- prints 4 3 2 1
 letrec f (int x) :=
@@ -220,6 +222,7 @@ in
 is short-hand for:
 ```
 letrec f (list vs, list acc) :=
+  let f := get_param f in
   match vs
   | () -> reverse:acc
   | v, vs -> f:vs:(v+1, acc)

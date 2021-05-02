@@ -6,8 +6,7 @@ _opdata:_ `0, infix`
 Runs _a1_, discards the results then returns _a2_.
 
 ### `,` _a1_ _a2_ -> _pair_  
-_opdata:_ `1, infix`    
-_aliases:_ `cons`  
+_opdata:_ `1, infix`  
 `a1 : any, a2 : any`  
 Constructs a pair from _a1_ and _a2_.
 

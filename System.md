@@ -111,3 +111,7 @@ unless an absolute path is given.
 > expand_path:"a.txt"
 "/home/myuser/a.txt"
 ```  
+
+### `sleep` _seconds_ -> _void_  
+`seconds : string`  
+Sleeps for the given number of seconds.  

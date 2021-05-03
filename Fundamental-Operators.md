@@ -53,6 +53,32 @@ Multiple labels can be chained together with `,`
 (2, 2, 2)
 ```
 
+The binding produced by `def` will be unique for each module that imports it;  
+this means that multiple files can import a def binding from a file and modify it without  
+interfering with each other.  
+
+```
+-- `a.cm`
+> def a := 5
+```
+```
+-- `b.cm`
+#:import "a.cm"
+> a
+5
+> set a := 7
+> a
+7
+```
+```
+-- `c.cm`
+#:import "a.cm"
+> a
+5
+> set a := 2
+> a
+2
+```
 
 ### `set` _guard_ _label_ `:=` _v_ -> any  
 `guard : guard_expr, label : variable, v : any`  
@@ -82,6 +108,36 @@ def v := 3//
 set v := 4//
 ```
 
+### `static` _guard_ _label_ `:=` _v_ -> any  
+`guard : guard_expr, label : variable, v : any`  
+Creates a sharable reference _label_ defined as _v_.  
+
+`static` will only define a _label_ once, afterwards  
+it will only return `void` when run.    
+
+Files that import a static variable will get a reference to it and can  
+modify the reference using the `set` variable, causing changes that will persist  
+when other modules access the variable.  
+
+```
+-- a.cm
+> static x := 5
+```
+```
+-- b.cm
+#:import "a.cm"
+> x
+5
+> set x := 7
+> x
+7
+```
+```
+#:import "a.cm"
+-- c.cm
+> x
+7
+```
 
 
 ### `let` _guard_ _label_ `:=` _v_ in _e_ -> any  

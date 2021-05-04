@@ -112,6 +112,15 @@ unless an absolute path is given.
 "/home/myuser/a.txt"
 ```  
 
+### `randomf` () -> _float_    
+Generates a random float in (0 1).  
+
+### `random` _n1_ _n2_ -> _int_  
+`n1 : int, n2 : int`  
+Generates a random int in [_n1_ _n2_).  
+
+If `n1 >= n2` or `(n2 - n1) < 4294967087` then raises a `CONTRACT` exception.  
+  
 ### `sleep` _seconds_ -> _void_  
 `seconds : string`  
 Sleeps for the given number of seconds.  

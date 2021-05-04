@@ -113,11 +113,11 @@ unless an absolute path is given.
 ```  
 
 ### `randomf` () -> _float_    
-Generates a random float in (0 1).  
+Generates a random float in `(0 1)`.  
 
 ### `random` _n1_ _n2_ -> _int_  
 `n1 : int, n2 : int`  
-Generates a random int in [_n1_ _n2_).  
+Generates a random int in `[n1 n2)`.  
 
 If `n1 >= n2` or `(n2 - n1) < 4294967087` then raises a `CONTRACT` exception.  
   

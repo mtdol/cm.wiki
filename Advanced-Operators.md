@@ -160,3 +160,10 @@ _opdata:_ `7, prefix`
 `i : int`  
 Converts Unicode integer _i_ to its string representation.  
 _i_ must be in the same range as prescribed by the [racket docs](https://docs.racket-lang.org/reference/characters.html#%28def._%28%28quote._~23~25kernel%29._integer-~3echar%29%29)  
+
+### `internal_ops` _a1_ _a2_ -> _any_  
+_opdata:_ `7, prefix`  
+`a1 : string, a2 : list`  
+Invokes special operators that don't deserve their own keywords such as `regex` and `make_hash`.  
+
+This is for use only in the standard library and should not be considered stable.  

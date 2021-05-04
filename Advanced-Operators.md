@@ -128,17 +128,6 @@ false
 true
 ```  
 
-### `random` _lst_ -> _int_ | _float_ | _void_  
-_opdata:_ `7, prefix`  
-`lst : list`  
-Returns a randomly generated number.  
-
-_match lst_  
-| `()` -> random float between 0 and 1  
-| `(i;)` when `i` > 0 -> random int between 0 and `i`  
-| `(n1, n2;)` when `n2` > `n1` -> random int between `n1` and `n2`  
-| `("seed", k;)` when `k` < 2^31 - 1 -> seeds the number generator with `k` and returns `void`  
-
 ### `char_to_int` _c_ -> _int_  
 _opdata:_ `7, prefix`  
 `c : string`  

@@ -14,8 +14,6 @@ Welcome to the cm wiki!
 
 [Built-in Macros](https://github.com/mtdol/cm/wiki/Built-in-Macros)
 
-[IO/System](https://github.com/mtdol/cm/wiki/IO-System)
-
 [Structs](https://github.com/mtdol/cm/wiki/Structs)
 
 [Hashes](https://github.com/mtdol/cm/wiki/Hashes)

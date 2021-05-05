@@ -13,6 +13,12 @@ Only defined if the current system is unix.
 
 ## General
 
+### `exit` _id_ -> (exits)  
+`id : any`  
+Exits cm.  
+_id_ is used as the exit code as long as `id : int` and `0 <= i <= 255`.  
+Otherwise `1` is used as the exit code.  
+
 ### `eval` _query_ -> _list_  
 `query : string`  
 Evaluates the statements contained in the string _query_ and returns a list representing

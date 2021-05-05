@@ -14,7 +14,7 @@ Only defined if the current system is unix.
 ## General
 
 ### `system_type` -> _string_   
-Returns the type of the system, either `"windows"`, `"macosx"`, or `"unix"`.  
+The type of the system, either `"windows"`, `"macosx"`, or `"unix"`.  
 
 ### `system` _request_ -> _bool_   
 `request : string`  

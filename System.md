@@ -11,7 +11,70 @@ Only defined if the current system is macosx.
 ### `unix{}` `{}`
 Only defined if the current system is unix.  
 
-## File-system ops
+## General
+
+### `write_string` _s_ -> _void_  
+`s : string`  
+Prints _s_, then returns void.  
+Respects `\n`.  
+Use `\\n` to escape `\n`.  
+
+### `read_line` () -> _string_  
+Reads a from standard input until a `\n` is found.  
+
+### `read_string` _n_ -> _string_  
+`n : int`  
+Reads _n_ chars from standard input.  
+
+### `system_type` () -> _string_   
+Returns the type of the system, either `"windows"`, `"macosx"`, or `"unix"`.  
+
+### `system` _request_ -> _bool_   
+`request : string`  
+Runs the _request_ using `cmd` if on windows or `bash` if on linux.  
+Returns `true` if the request ran successfully, else `false`.  
+
+### `sysres` _request_ -> _string_   
+`request : string`  
+Runs the _request_ using `cmd` if on windows or `bash` if on linux.  
+Returns the result of the request.  
+
+### `ls` _f_ -> _string_ _list_    
+`f : string`  
+Returns the contents of the active directory as a string list.  
+
+### `cd` _dir_ -> _string_ | _void_    
+`dir : string`  
+Returns the active directory if _dir_ is "", else sets the active directory to _dir_.  
+Does not access the file-system.  
+
+### `cp` _f1_ _f2_ -> _void_    
+`f1 : string, f2 : string`  
+Copies _f1_ to _f2_.  
+
+### `mv` _f1_ _f2_ -> _void_  
+`f1 : string, f2 : string`  
+Moves _f1_ to _f2_.  
+
+### `rm` _f_ -> _void_    
+`f : string`  
+Removes _f_.  
+
+### `mkdir` _dir_ -> _void_    
+`dir : string`  
+Creates the directory _dir_.  
+
+### `getlinesf` _file_ -> _string_ _list_  
+`file : string`  
+Returns the lines in _file_ as a list of strings.
+
+### `writestrf` _v_ _file_ -> _void_  
+`v : string, file : string`  
+Writes _v_ to _file_, clearing out the file if it already exists.
+
+### `appendstrf` _v_ _file_ -> _void_  
+`v : string, file : string`  
+Writes _v_ to _file_, appending to the file if it already exists.  
 
 ### `path_separator` -> _string_  
 Returns `"\\"` if current system is windows else `"/"`.  
@@ -75,9 +138,9 @@ has been build with _arg_ preceding it.
 `arg : string`  
 Recursively calls `ls_build` and returns a list of all files and directories under _arg_.  
 
-### `cd2` _s_ -> _void_ | _error_  
-`s : string`  
-Only cds if the directory _s_ exists, else throws a `SYSTEM` exception.  
+### `cd_check` _dir_ -> _void_  
+`dir : string`  
+`cd`s to the given directory _dir_ if it exists, else raises a `SYSTEM` exception.  
 
 ### `lsc` () -> _void_  
 Pretty prints the contents of the current directory.  

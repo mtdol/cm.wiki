@@ -1,7 +1,20 @@
 # std.cm -> IO
 
-### `print2` _a1_ -> _any_  
-`a1 : any`  
+### `write_string` _s_ -> _void_  
+`s : string`  
+Prints _s_, then returns void.  
+Respects `\n`.  
+Use `\\n` to escape `\n`.  
+
+### `read_line` () -> _string_  
+Reads a from standard input until a `\n` is found.  
+
+### `read_string` _n_ -> _string_  
+`n : int`  
+Reads _n_ chars from standard input.  
+
+### `func.print` _v_ -> _any_  
+`v : any`  
 Allows `@` to be used as a function.   
 
 ### `sprint` _a1_ -> _void_  

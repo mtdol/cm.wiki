@@ -80,21 +80,6 @@ GENERIC: my message
 MY_TYPE: my message
 ```  
 
-### `gensym` _prefix_ -> _string_  
-_opdata:_ `7, prefix`  
-`prefix : string`  
-Creates a fresh string with the given prefix that has not been gensym'd before.
-```
-> gensym "a_"
-a_0
-> gensym "a_"
-a_1
-> gensym "b_"
-b_2
-> gensym ""
-3
-```  
-
 ### `var` _label_ -> _variable_  
 _opdata:_ `7, prefix`  
 `label : string`  

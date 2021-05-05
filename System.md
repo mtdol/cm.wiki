@@ -91,11 +91,11 @@ Pretty prints the contents of a file.
 
 ### `directory?` _f_ -> _bool_  
 `f : string`  
-Accesses the filesystem and returns whether _f_ is a directory.  
+Accesses the filesystem and returns whether _f_ exists as a directory.  
 
 ### `file?` _f_ -> _bool_  
 `f : string`  
-Accesses the filesystem and returns whether _f_ is a file.  
+Accesses the filesystem and returns whether _f_ exists as a file.  
 
 ### `expand_path` _path_ -> _string_  
 `path : string`  

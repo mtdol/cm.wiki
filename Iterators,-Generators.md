@@ -2,6 +2,18 @@
 
 ## Generators
 
+### `gensym` _prefix_ -> _string_  
+`prefix : string`  
+Generates a string with the given _prefix_ that has not been generated before.  
+```
+> gensym:"a"
+a0
+> gensym:"a"
+a1
+> gensym:"abc"
+abc2
+```
+
 ### `gen_undefined` _prefix_ _module_ -> _string_  
 `prefix : string, module : string`  
 Generates a string with the given _prefix_ that is undefined in _module_ if used as a variable.  

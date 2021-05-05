@@ -44,27 +44,6 @@ Applies all of the arguments in _lst_ onto _f_.
 -4
 ```  
 
-### `eval` _str_ -> _any_ list  
-_opdata:_ `7, prefix`  
-`str : string`  
-Evaluates the statements contained in the string _str_ and returns a list representing
-the results of each statement.
-```
-> eval "1 + 2."
-(3;)
-> eval "1 + 2. \"abc\" $ \"d\"."
-(3, "abcd";)
-```  
-
-### `evalxp` _str_ -> _any_  
-_opdata:_ `7, prefix`  
-`str : string`  
-Evaluates the expresson contained in the string _str_ and returns the result.
-```
-> evalxp "1 + 2"
-3
-```  
-
 ### `error` _e_ -> _error_  
 _opdata:_ `7, prefix`  
 `e : string | string list`  

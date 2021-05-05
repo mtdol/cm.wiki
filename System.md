@@ -13,19 +13,6 @@ Only defined if the current system is unix.
 
 ## General
 
-### `write_string` _s_ -> _void_  
-`s : string`  
-Prints _s_, then returns void.  
-Respects `\n`.  
-Use `\\n` to escape `\n`.  
-
-### `read_line` () -> _string_  
-Reads a from standard input until a `\n` is found.  
-
-### `read_string` _n_ -> _string_  
-`n : int`  
-Reads _n_ chars from standard input.  
-
 ### `system_type` () -> _string_   
 Returns the type of the system, either `"windows"`, `"macosx"`, or `"unix"`.  
 

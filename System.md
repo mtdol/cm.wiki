@@ -13,6 +13,25 @@ Only defined if the current system is unix.
 
 ## General
 
+### `eval` _query_ -> _list_  
+`query : string`  
+Evaluates the statements contained in the string _query_ and returns a list representing
+the results of each statement.
+```
+> eval : "1 + 2."
+(3;)
+> eval : "1 + 2. \"abc\" $ \"d\"."
+(3, "abcd";)
+```  
+
+### `evalxp` _query_ -> _any_  
+`str : string`  
+Evaluates the expresson contained in the string _query_ and returns the result.
+```
+> evalxp : "1 + 2"
+3
+```  
+
 ### `system_type` -> _string_   
 The type of the system, either `"windows"`, `"macosx"`, or `"unix"`.  
 

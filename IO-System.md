@@ -74,16 +74,6 @@ _opdata:_ `7, prefix`
 `dir : string`  
 Creates the directory _dir_.
 
-### `file_exists?` _file_ -> _bool_    
-_opdata:_ `7, prefix`   
-`file : string`  
-Returns whether the file _file_ exists.
-
-### `dir_exists?` _dir_ -> _bool_    
-_opdata:_ `7, prefix`   
-`dir : string`  
-Returns whether the directory _dir_ exists.
-
 ### `system` _request_ -> _bool_   
 _opdata:_ `7, prefix`   
 `request : string`  

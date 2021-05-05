@@ -804,10 +804,10 @@ There are a number of features to use or manipulate the system in cm.
 
 `ls` returns the contents of a directory as a list.
 ```
-> ls "."
+> ls : "."
 (f.txt, dr, a.c;)
 > -- we can use the utility function pprint (pretty print) from std.cm to print the list
-> (ls "."):pprint
+> (ls : "."):pprint
 f.txt
 dr
 a.c
@@ -820,10 +820,10 @@ a.c
 
 `cd` is used with a "" arg to display the working directory, and with a longer arg to change it.
 ```
-> cd ""
+> cd : ""
 /home/usr/dir/
-> cd "cm"
-> cd ""
+> cd : "cm"
+> cd : ""
 /home/usr/dir/cm/
 > -- we can use the utility function "cdc" to mean cd ""
 > :>cdc
@@ -832,35 +832,35 @@ a.c
 
 `rm` is used to delete a file or directory
 ```
-> writestrf "" "f.txt"
-> rm "f.txt"
+> writestrf : "" : "f.txt"
+> rm : "f.txt"
 ```
 `mkdir` is used to create a directory
 ```
-> mkdir "f"
+> mkdir : "f"
 ```
 `cp` is used to copy a file or directory
 ```
-> cp "f.txt" "f/g.txt"
+> cp : "f.txt" : "f/g.txt"
 ```
 `mv` is used to move a file or directory
 ```
-> mv "f.txt" "f2.txt"
+> mv : "f.txt" : "f2.txt"
 ```
 `file_exists?` yields true if the file exists, else false
 ```
-> file_exists? "f.txt"
+> file_exists? : "f.txt"
 true
 ```
 `dir_exists?` yields true if the directory exists, else false
 ```
-> dir_exists? "f"
+> dir_exists? : "f"
 true
 ```
 
 `getlinesf` yields the lines in a file as a list of strings
 ```
-> getlinesf "f.txt"
+> getlinesf : "f.txt"
 ("line 1", "this is line 2", "final line";)
 > -- the utility func "catf" will pretty print the file for us
 > catf:"f.txt"
@@ -871,31 +871,31 @@ final line
 `writestrf` writes the given string to the given file while displaying `\n` as newline.
 `writestrf` will replace the file if it already exists.
 ```
-> writestrf "ab\nc" "f.txt"
-> getlinesf "f.txt"
+> writestrf : "ab\nc" : "f.txt"
+> getlinesf : "f.txt"
 ("ab", "c";)
 ```
 
 `appendstrf` is just like `writestrf` except it will append to the file if it already exists
 ```
-> writestrf "ab\nc" "f.txt"
-> appendstrf "d\nef" "f.txt"
-> getlinesf "f.txt"
+> writestrf : "ab\nc" : "f.txt"
+> appendstrf : "d\nef" : "f.txt"
+> getlinesf : "f.txt"
 ("ab", "cd", "ef";)
 ```
 
 `system` runs a command to `sh` (linux) or `cmd` (windows) and returns true if successful else false.
 ```
-> system "vim *"
+> system : "vim *"
 true
 ```
 `sysres` will run a system command and yield the output as a string
 ```
-> sysres "date"
+> sysres : "date"
 Thu Mar 18 01:05:30 EDT 2021
 ```
 
-`system_type` will return a string corresponding to the current operating system.
+`system_type` is a string corresponding to the current operating system.
 There are 3 possible options:
 "windows", "unix", or "macosx"
 ```

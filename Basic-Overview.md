@@ -510,24 +510,24 @@ MY_TYPE: my message
 Error IDs are written in all caps with underscore separators.
 
 ## Eval
-The `eval` keyword allows you to run cm code within cm as a string.
+The `eval` function allows you to run cm code within cm as a string.
 ```
-eval str
+eval : str
 ```
 
-To evaluate an expression, use the `evalxp` keyword.
+To evaluate an expression, use the `evalxp` function.
 ```
-evalxp str
+evalxp : str
 ```
 
 With `eval`, the result will be a list, where each list element corresponds to a statement.
 With `evalxp`, only a value is returned.
 ```
-> evalxp "4 + 1"
+> evalxp : "4 + 1"
 5
-> eval "4 + 1//"
+> eval : "4 + 1//"
 (5;)
-> eval "5// 7//"
+> eval : "5// 7//"
 (5, 7;)
 ```
 

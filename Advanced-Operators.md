@@ -70,28 +70,6 @@ false
 true
 ```  
 
-### `char_to_int` _c_ -> _int_  
-_opdata:_ `7, prefix`  
-`c : string`  
-Converts _c_ to its Unicode integer representation.  
-_c_ must be a single char  
-```
--- good
-char_to_int "w"
--- good
-char_to_int "今"
--- bad
-char_to_int "water"
--- bad
-char_to_int 3
-```
-
-### `int_to_char` _i_ -> _string_  
-_opdata:_ `7, prefix`  
-`i : int`  
-Converts Unicode integer _i_ to its string representation.  
-_i_ must be in the same range as prescribed by the [racket docs](https://docs.racket-lang.org/reference/characters.html#%28def._%28%28quote._~23~25kernel%29._integer-~3echar%29%29)  
-
 ### `internal_op` _a1_ _a2_ -> _any_  
 _opdata:_ `7, prefix`  
 `a1 : string, a2 : list`  

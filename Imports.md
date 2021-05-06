@@ -57,20 +57,15 @@ struct std_S ()//
 {std_list 1|2}//
 ```
 
-## Functions
+## std.cm -> functions
 
-### `load` _args_  -> void  
-_opdata:_ `7, prefix`  
-`args : string list`  
-Dynamic load.  
-
-match _args_  
-| `{list string prefix | string module_string}` ->  
-converts `module_string` into a filename, and imports it with the given `prefix`  
+### `load` _prefix_ _module_  -> void  
+`prefix : string, module : string`  
+Dynamically loads _module_, appending _prefix_ onto the beginning of each identifier.  
 
 _Example:_
 ```
-> load {list "std."|"std_lib::std.cm"}
+> load : "std." : "std_lib::std.cm"
 > std.add1:3
 4
 ```

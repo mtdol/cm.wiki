@@ -494,16 +494,16 @@ catch err with
 ```
 
 ### Error keyword
-The keyword `error` can be used to throw an exception.
-The keyword either takes a single argument (string) or a list of two elements
-where the first is the error id and the second is the base message.
+The function `error` can be used to throw an exception.
+The `error` function takes only a single argument representing the error message, while the  
+`id.error` function takes two arguments where the first is the `id` of the err and the second is the `message`.   
 
 Examples:
 ```
-> error "my message"
+> error : "my message"
 GENERIC: my message
 
-> error {list "MY_TYPE" | "my message"}
+> id.error : "MY_TYPE" : "my message"
 MY_TYPE: my message
 ```
 

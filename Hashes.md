@@ -20,6 +20,10 @@ _handler_ is called whenever there is a `hash_ref` failure by default.
 `bs : pair list, handler : fun`  
 Creates a new mutable hashmap with the bindings _bs_ and the reference failure handler _handler_.  
 
+### `clone_hash` _h_ -> _hash_  
+`h : hash`  
+Creates a deep copy of hash _h_.  
+
 ## Basics
 
 ### `hash_set` _h_ _key_ _value_ -> _hash_  | _void_

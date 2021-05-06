@@ -57,15 +57,16 @@ struct std_S ()//
 {std_list 1|2}//
 ```
 
-## std.cm -> functions
+## Functions
 
 ### `load` _prefix_ _module_  -> void  
+_opdata:_ `7, prefix`  
 `prefix : string, module : string`  
 Dynamically loads _module_, appending _prefix_ onto the beginning of each identifier.  
 
 _Example:_
 ```
-> load : "std." : "std_lib::std.cm"
+> load "std." "std_lib::std.cm"
 > std.add1:3
 4
 ```

@@ -37,21 +37,6 @@ Applies all of the arguments in _lst_ onto _f_.
 -4
 ```  
 
-### `error` _e_ -> _error_  
-_opdata:_ `7, prefix`  
-`e : string | string list`  
-Throws an exception.  
-_e_ can either be a single string or a list of two strings.  
-The first argument is the type of the error, the second is the error message.  
-If no type is given, the type is "GENERIC".
-```
-> error "my message"
-GENERIC: my message
-
-> error {list "MY_TYPE" | "my message"}
-MY_TYPE: my message
-```  
-
 ### `var` _label_ -> _variable_  
 _opdata:_ `7, prefix`  
 `label : string`  

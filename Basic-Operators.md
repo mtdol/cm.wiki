@@ -150,16 +150,16 @@ Logical negation.
 
 ## Type Operators
 
-### `type` _a1_ -> _string_  
+### `typeof` _a1_ -> _string_  
 _opdata:_ `7, prefix`  
 `a1 : any`  
 Returns the string representation of a value's type.
 ```
-> type 3
+> typeof 3
 "int"
-> type true
+> typeof true
 "bool"
-> type (struct S (1,2;))
+> typeof (struct S (1,2;))
 "struct S"
 ```
 

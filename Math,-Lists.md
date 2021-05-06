@@ -59,6 +59,10 @@ _n_ + 1.
 `n : int | float`  
 _n_ - 1.  
 
+### `neg` _n_ -> _int_ | _float_  
+`n : int | float`  
+- _n_.  
+
 ### `zero?` _n_ -> _bool_  
 `n : int | float`  
 _n_ = 0.  
@@ -194,6 +198,17 @@ Returns `true` if every element of _vs_ is of type `bool`, else `false`.
 Returns `true` if every element of _vs_ is of type `fun`, else `false`.  
 
 ## List Utils
+
+### `compose` _fs_ -> _fun_  
+`fs : fun list`  
+Turns `compose : {list f1|f2|...|fn}` into `lambda x := f1 : (f2 : (... : (fn : x)))`.  
+```
+> (compose : {list add1|add1}) : 3
+5
+> (compose : {list add1|neg|sub1}) : 3
+-1
+```
+
 
 ### `map` _f_ _vs_ -> _list_  
 `f : fun, vs : list`  

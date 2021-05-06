@@ -36,6 +36,26 @@ Turns _ss_ into a single string.
 "abcd"
 ```  
 
+### `char_to_int` _c_ -> _int_  
+`c : string`  
+Converts _c_ to its Unicode integer representation.  
+_c_ must be a single char  
+```
+-- good
+char_to_int "w"
+-- good
+char_to_int "今"
+-- bad
+char_to_int "water"
+-- bad
+char_to_int 3
+```
+
+### `int_to_char` _i_ -> _string_  
+`i : int`  
+Converts Unicode integer _i_ to its string representation.  
+_i_ must be in the same range as prescribed by the [racket docs](https://docs.racket-lang.org/reference/characters.html#%28def._%28%28quote._~23~25kernel%29._integer-~3echar%29%29)  
+
 ### `string_replace` _str_ _targ_ _rep_ -> _string_  
 `str : string, targ : string, rep : string`  
 Replaces every instance of _targ_ with _rep_ in string _str_.  

@@ -570,83 +570,73 @@ where `guard` is a match expression as expected for the `match` keyword.
 
 ## Hashes
 The hashmap data type is used to allow constant time referencing of values with arbitrary keys.
-A hashmap is created using the `make_hash` keyword.
-There are two types of hashmaps: mutable and immutable.
-Mutability is set using the argument to the `make_hash` constructor:
-```
-> make_hash ()
-immutable hash
-> make_hash ("immutable";)
-immutable hash
-> make_hash ("mutable";)
-mutable hash
-```
+`hash`es can be created using the constructors listed (here)[https://github.com/mtdol/cm/wiki/Hashes].  
 
-Mappings are formed with the `hash_set` operator.
+Mappings are formed with the `hash_set` function.
 For immutable hashes `hash_set` yields another hash with the new mapping added or updated.
 For mutable hashes `void` is returned and the mapping is made in the original hash:
 ```
-> hash_to_list : (hash_set (make_hash ("immutable";)) 3 4)
+> hash_to_list : (hash_set : (:>make_hash) : 3 : 4)
 (3, 4;)
-> def x := make_hash ("mutable";)
-> (hash_set x 3 4)
+> def x := :>make_mutable_hash
+> (hash_set : x : 3 : 4)
 > hash_to_list : x
 (3, 4;)
 ```
 
-Hash mappings can be referenced with the `hash_ref` keyword.
+Hash mappings can be referenced with the `hash_ref` function.
 ```
-> hash_ref (hash_set (make_hash ("immutable";)) 3 4) 3
+> hash_ref : (hash_set : :>make_hash : 3 : 4) : 3
 4
-> def x := make_hash ("mutable";)
-> (hash_set x 3 4)
-> hash_ref 3
+> def x := :>make_mutable_hash
+> (hash_set : x : 3 : 4)
+> hash_ref : x : 3
 4
 ```
 
 If a mapping cannot be found then a HASHREF error is raised.
 ```
-> hash_ref x 5
+> hash_ref : x : 5
 HASHREF: Could not find key 5 in hash.
 ```
 
-To subvert this error, the `hash_ref_check` keyword can be used.
+To subvert this error, the `handler.hash_ref` function can be used.
 ```
-> hash_ref_check x 5 (lambda v := "sorry, I could not find " $ v $ " in the hash")
+> handler.hash_ref : x : 5 : (lambda v := "sorry, I could not find " $ v $ " in the hash")
 sorry, I could not find 5 in the hash
 ```
 
-To make this change of behavior automatic, the lambda can be passed into the hash constructor.
+To make this change of behavior automatic, the lambda can be passed into a special hash constructor.
 ```
-def x := make_hash ("mutable", (lambda v := "sorry, I could not find " $ v $ " in the hash");)
-> hash_ref x 5
+def x := handler.make_hash : (lambda v := "sorry, I could not find " $ v $ " in the hash")
+> hash_ref : x : 5
 sorry, I could not find 5 in the hash
 ```
 
-To ask if a value is a hash, use the `hash?` keyword.
-To ask if a value is a mutable hash, use the `mutable_hash?` keyword.
+To ask if a value is a hash, use the `hash?` function.
+To ask if a value is a mutable hash, use the `mutable_hash?` function.
 ```
-> hash? 5
+> hash? : 5
 false
-> hash? x
+> hash? : x
 true
-> mutable_hash? x
+> mutable_hash? : x
 true
-> mutable_hash? (make_hash ())
+> mutable_hash? : :>make_hash
 false
 ```
 
-To get all of the keys (in no particular order) in a hashmap as a list use the `hash_keys` keyword.
-To get all of the values in a hashmap as a list use the `hash_values` keyword.
-To get the entire hashmap in list format where the list is of form ((key1, value1), (key2, value2), ...;) use the `hash_to_list` keyword
+To get all of the keys (in no particular order) in a hashmap as a list use the `hash_keys` function.
+To get all of the values in a hashmap as a list use the `hash_values` function.
+To get the entire hashmap in list format where the list is of form ((key1, value1), (key2, value2), ...;) use the `hash_to_list` function.
 ```
-> def x := make_hash ("mutable";)
-> (hash_set x 3 5) comma (hash_set x true false)
-> hash_keys x
+> def x := :>make_mutable_hash
+> (hash_set : x : 3 : 5) comma (hash_set : x : true : false)
+> hash_keys : x
 (true, 3;)
-> hash_values x
+> hash_values : x
 (5, false;)
-> hash_to_list x
+> hash_to_list : x
 ((3, 5), (true, false);)
 ```
 
@@ -656,7 +646,7 @@ To make hash construction easier there are two utility functions in `std.cm` cal
 immutable hash
 > list_to_mutable_hash : ((3,5), (true, false);)
 mutable hash
-> let h := list_to_hash : ((3,5), (true, false);) in hash_to_list h
+> let h := list_to_hash : ((3,5), (true, false);) in hash_to_list : h
 ((3, 5), (true, false);)
 ```
 
@@ -668,7 +658,7 @@ The `index` keyword is used to reference elements of lists, strings, and hashes.
 b
 > index (1,2,3,4;) 1
 2
-> index (hash_set (make_hash ()) 1 3) 1
+> index (hash_set : :>make_hash : 1 : 3) 1
 3
 ```
 
@@ -678,7 +668,7 @@ Index with a list of two elements means a slice (list and string only)
 bc
 > index (1,2,3,4;) (1,3;)
 (2,3;)
-> index (hash_set (make_hash ()) 1 3) (1,3;)
+> index (hash_set : :>make_hash : 1 : 3) (1, 3;)
 HASHREF: Could not find key (1, 3;) in hash.
 ```
 
@@ -688,7 +678,7 @@ Index can also be called using the `::` infix keyword:
 b
 > (1,2,3,4;)::1
 2
-> (hash_set (make_hash ()) 1 3)::1
+> (hash_set : :>make_hash : 1 : 3)::1
 3
 ```
 

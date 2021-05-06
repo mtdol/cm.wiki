@@ -1,5 +1,25 @@
 # std.cm -> hashmap
 
+## Constructors
+
+### `make_hash` _bs_ -> _immutable_hash_  
+`bs : pair list`  
+Creates a new immutable hashmap with the bindings _bs_.  
+
+### `make_mutable_hash` _bs_ -> _mutable_hash_  
+`bs : pair list`  
+Creates a new mutable hashmap with the bindings _bs_.  
+
+### `handler.make_hash` _bs_ _handler_ -> _immutable_hash_  
+`bs : pair list, handler : fun`  
+Creates a new immutable hashmap with the bindings _bs_ and the reference failure handler _handler_.  
+
+_handler_ is called whenever there is a `hash_ref` failure by default.  
+
+### `handler.make_mutable_hash` _bs_ _handler_ -> _mutable_hash_  
+`bs : pair list, handler : fun`  
+Creates a new mutable hashmap with the bindings _bs_ and the reference failure handler _handler_.  
+
 ## Basics
 
 ### `hash_set` _h_ _key_ _value_ -> _hash_  | _void_
@@ -13,7 +33,7 @@ References _key_ in _h_.
 If _key_ cannot be found, a `HASHREF` exception is thrown, unless the user has already
 set a reference exception handler in the hash constructor.
 
-### `hash_ref_check` _h_ _key_ _handler_ -> _any_  
+### `handler.hash_ref` _h_ _key_ _handler_ -> _any_  
 `h : hash, key : any, handler : fun`  
 References _key_ in _h_ using _handler_ as a handler if _key_ cannot be found.  
 Overrides the hash constructor's handler.  

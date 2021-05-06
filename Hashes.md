@@ -2,23 +2,21 @@
 
 ## Constructors
 
-### `make_hash` _bs_ -> _immutable_hash_  
-`bs : pair list`  
-Creates a new immutable hashmap with the bindings _bs_.  
+### `make_hash` () -> _immutable_hash_  
+Creates a new immutable hashmap.  
 
-### `make_mutable_hash` _bs_ -> _mutable_hash_  
-`bs : pair list`  
-Creates a new mutable hashmap with the bindings _bs_.  
+### `make_mutable_hash` -> _mutable_hash_  
+Creates a new mutable hashmap].  
 
-### `handler.make_hash` _bs_ _handler_ -> _immutable_hash_  
-`bs : pair list, handler : fun`  
-Creates a new immutable hashmap with the bindings _bs_ and the reference failure handler _handler_.  
+### `handler.make_hash` _handler_ -> _immutable_hash_  
+`handler : fun`  
+Creates a new immutable hashmap with reference failure handler _handler_.  
 
 _handler_ is called whenever there is a `hash_ref` failure by default.  
 
-### `handler.make_mutable_hash` _bs_ _handler_ -> _mutable_hash_  
-`bs : pair list, handler : fun`  
-Creates a new mutable hashmap with the bindings _bs_ and the reference failure handler _handler_.  
+### `handler.make_mutable_hash` _handler_ -> _mutable_hash_  
+`handler : fun`  
+Creates a new mutable hashmap with reference failure handler _handler_.  
 
 ### `clone_hash` _h_ -> _hash_  
 `h : hash`  

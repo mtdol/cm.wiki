@@ -61,7 +61,7 @@ _n_ - 1.
 
 ### `neg` _n_ -> _int_ | _float_  
 `n : int | float`  
-- _n_.  
+\- _n_.  
 
 ### `zero?` _n_ -> _bool_  
 `n : int | float`  

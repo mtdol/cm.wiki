@@ -40,6 +40,11 @@ set a reference exception handler in the hash constructor.
 References _key_ in _h_ using _handler_ as a handler if _key_ cannot be found.  
 Overrides the hash constructor's handler.  
 
+```
+> handler.hash_ref : (:>make_hash) : 3 : (lambda x := x + 1)
+4
+```
+
 ### `hash_has_key?` _h_ _key_ -> _bool_  
 `h : hash, key : any`  
 Returns `true` if _key_ is a mapped key in _h_ else `false`.  

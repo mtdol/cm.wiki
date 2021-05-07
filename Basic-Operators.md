@@ -117,7 +117,16 @@ Applies `index` _a1_ _a2_.
 ### `:` _a1_ _a2_ -> _any_  
 _opdata:_ `6, infix`  
 `a1 : fun, a2 : any`  
-Function application.
+Function application.  
+```
+> defun f (x, y) := x - y
+> f:3
+lambda
+> f:3:4
+-1
+> (lambda x, y := x - y) : 3 : 4
+-1 
+```
 
 ### `:>` _f_ -> _any_  
 _opdata:_ `7, prefix`  

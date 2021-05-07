@@ -60,17 +60,6 @@ Applies all of the given arguments onto _f_ in order.
 (0, 1, 2, 3;)
 ```
 
-### `defcheck{}` `{guard|var}`    
-Only defines if the given var is defined else returns void.
-```
-> {defcheck int | x} := 4
-> x
-4
-> {defcheck dynamic | x} := 3
-> x
-4
-```
-
 ### `when{}` `{guard|result}`    
 Only runs the _result_ if the guard evaluates to `true` else yields `void`.
 ```

@@ -298,21 +298,11 @@ Lambdas can be assigned to variables to be used throughout a program:
 7
 ```
 
-Lambdas can be constructed without any arguments and then called with any value.
+Lambdas can be constructed without any arguments and then called with the `:>` operator.  
 ```
-def print5 := lam () := (@ 5) comma void
--- prints 5
-print5:()
--- same
-print5:2
-```
-
-The keyword `:>` can be used to call a lambda with `()`
-```
+> def print5 := lam () := (@ 5) comma void
 > :>print5
 5
-> :> lam x := null? x
-true
 ```
 
 Lambdas can be guarded with type notations:

@@ -58,18 +58,6 @@ Any non-empty string can be used as a variable name using this constructor.
 4
 ```  
 
-### `defined?` _label_ -> _bool_  
-_opdata:_ `7, prefix`  
-`label : string`  
-Returns `true` if the var of the given name has not yet been defined, else `false`.
-```
-> defined? "a"
-false
-> def a := 3
-> defined? "a"
-true
-```  
-
 ### `internal_op` _a1_ _a2_ -> _any_  
 _opdata:_ `7, prefix`  
 `a1 : string, a2 : list`  

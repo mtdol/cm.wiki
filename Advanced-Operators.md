@@ -79,7 +79,7 @@ _opdata:_ `7, prefix`
 Asks if _id_ is defined in the local context (defined through `let`.)  
 ```
 > def x := 3
-> local.defined? : "x"
+> local.defined? "x"
 false
 > let y := 3 in local.defined? "y"
 true
@@ -91,9 +91,9 @@ _opdata:_ `7, prefix`
 Asks if _id_ is defined in the params context (defined through `param`.)  
 ```
 > def x := 3
-> params.defined? : "x"
+> params.defined? "x"
 false
-> param y := 3 in params.defined? : "y"
+> param y := 3 in params.defined? "y"
 true
 ```
 

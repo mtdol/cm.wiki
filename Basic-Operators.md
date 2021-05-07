@@ -122,12 +122,12 @@ Function application.
 ### `:>` _f_ -> _any_  
 _opdata:_ `7, prefix`  
 `f : fun`  
-Equivalent to `f:()`.  
-Useful for application onto functions that take no arguments.  
+Applies a null-arg function.  
 ```
-> defun f := 3
-> f:()
-3
+> defun f () := 3
+> f:"won't work"
+CONTRACT: Attempted to apply argument onto null-arg lambda: f
+got: won't work
 > :>f
 3
 ```

@@ -395,3 +395,16 @@ Returns `true` if _vs_ contains duplicate elements, else `false`.
 ### `remove_duplicates` _vs_ -> _list_  
 `vs : list`  
 Returns _vs_ except with all duplicate elements removed.    
+
+### `sort` _f_ _vs_ -> _list_  
+`(any -> (int | float)), vs : list`  
+Sorts _vs_ by _f_ with the 'quicksort' algorithm.  
+_f_ takes in any value and returns either an `int` or a `float`.  
+```
+> sort : value : {list 2|3|1}
+(1, 2, 3;)
+> sort : abs : {list -2|3|1}
+(1, 2, 3;)
+> sort : char_to_int : (string_to_list:"fred")
+("d", "e", "f", "r";)  
+```

@@ -41,7 +41,7 @@ References _key_ in _h_ using _handler_ as a handler if _key_ cannot be found.
 Overrides the hash constructor's handler.  
 
 ```
-> handler.hash_ref : (:>make_hash) : 3 : (lambda x := x + 1)
+> handler.hash_ref : (:>make_hash) : 3 : (\x -> x + 1)
 4
 ```
 

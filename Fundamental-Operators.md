@@ -2,13 +2,13 @@
 
 ## Basic
 
-### `lambda` _guard_ _label_ `:=` _e_ -> fun  
+### `\` _guard_ _label_ `->` _e_ -> fun  
 `guard : guard_expr, label : variable, e : expr`  
 Returns an anonymous function.  
 ```
-> (lambda x := x + 1):5
+> (\x -> x + 1):5
 6
-> def add1 := lambda x := x + 1
+> def add1 := \x -> x + 1
 > add1
 lambda
 > add1:3
@@ -17,10 +17,10 @@ lambda
 
 Multiple lambdas can be chained together with `,`
 ```
-> (lambda x,y,z := x - y - z):3:4:5
+> (\x,y,z -> x - y - z):3:4:5
 -6
 > -- equivalent
-> (lambda x := lambda y := lambda z := x - y - z):3:4:5
+> (\x -> \y -> \z -> x - y - z):3:4:5
 -6
 ```
 
@@ -228,7 +228,7 @@ in
 is equivalent to:  
 ```
 param `func_label` := 
-  lambda `args` :=
+  \ `args` ->
    `body_e` 
 in 
   let `func_label` := get_param `func_label` 

@@ -76,7 +76,7 @@ Many operations like `write_string` and `while` produce `void` as a result.
 
 ### Fun
 
-Lambdas are anonymous functions and are created with the `lambda` keyword and are discussed later.  
+Lambdas are anonymous functions and are created with the `\` keyword and are discussed later.  
 
 ### Struct
 
@@ -215,9 +215,9 @@ The `when` keyword can be used to add extra conditions to a match case
 
 The `?` keyword can be used to add a custom guard to a given match variable.  
 ```
-> match 5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end
+> match 5 | ? a pos? -> -a | ? a (\x -> not (pos?:x)) -> 2*a end
 -5
-> match -5 | ? a pos? -> -a | ? a (lambda x := not (pos?:x)) -> 2*a end
+> match -5 | ? a pos? -> -a | ? a (\x -> not (pos?:x)) -> 2*a end
 -10
 ```
 
@@ -279,35 +279,35 @@ true
 ```
 
 ## lambdas
-Functions can be created with the `lambda` keyword, often shortened to `lam`.
+Anonymous functions can be created with the `\` (lambda) keyword and the `->` operator.  
 ```
 -- creates a function that adds one to its argument
-lam x := x + 1
+\x -> x + 1
 ```
 
 Functions are applied to using the apply keyword `:`  
 ```
-> (lam x := x + 1) : 2
+> (\x -> x + 1) : 2
 3
 ```
 
 Lambdas can be assigned to variables to be used throughout a program:
 ```
-> def add2 := lam x := x + 2
+> def add2 := \x -> x + 2
 > add2:5
 7
 ```
 
 Lambdas can be constructed without any arguments and then called with the `:>` operator.  
 ```
-> def print5 := lam () := (@ 5) comma void
+> def print5 := \() -> (@ 5) comma void
 > :>print5
 5
 ```
 
 Lambdas can be guarded with type notations:
 ```
-def add2 := lam int x := x + 2
+def add2 := \int x -> x + 2
 -- contract exception
 add2:5.0
 ```
@@ -315,7 +315,7 @@ add2:5.0
 Lambdas remember the local context of when they were created:
 ```
 def add_to_3 := 
-    let v := 3 in lam x := x + v
+    let v := 3 in \x -> x + v
     
 -- yields 8
 add_to_3:5
@@ -323,7 +323,7 @@ add_to_3:5
 
 Lambdas can be chained together:
 ```
-def add_both := lam x := lam y := x + y
+def add_both := \x -> \y -> x + y
 
 -- yields a function
 add_both:4
@@ -333,7 +333,7 @@ add_both:4:2
 
 This chaining of lambdas can be simplified with `,`
 ```
-def add_both := lam x, y := x + y
+def add_both := \x,y -> x + y
 ```
 
 The `defun` keyword can be used to create a named function.  
@@ -347,7 +347,7 @@ Functions created with `defun` will have a name stored with them unlike `lambda`
 which are anonymous.  
 ```
 > defun addf (int x, int y) := x + y
-> def add := lambda int x, int y := x + y
+> def add := \int x, int y -> x + y
 > string addf
 function addf
 > string add
@@ -368,12 +368,12 @@ defun print5 () := (@ 5) comma void
 
 You can check whether something is a function using the `fun?` question and `fun` guard.
 ```
-> fun? lam x := x
+> fun? \x -> x
 true
-> def fun_app := lam fun f, v := f:v
+> def fun_app := \fun f, v -> f:v
 > fun_app : 3
 CONTRACT: Received type int for var f but expected fun.
-> fun_app : (lam x := x - 1) : 3
+> fun_app : (\x -> x - 1) : 3
 2
 ```
 
@@ -383,7 +383,7 @@ appl func list
 ```
 for example:
 ```
-> def cat3 := lam x,y,z := x$y$z
+> def cat3 := \x,y,z -> x$y$z
 
 -- equivalent to "C":"B":"A":cat3
 > appl cat3 ("A", "B", "C";)
@@ -592,13 +592,13 @@ HASHREF: Could not find key 5 in hash.
 
 To subvert this error, the `handler.hash_ref` function can be used.
 ```
-> handler.hash_ref : x : 5 : (lambda v := "sorry, I could not find " $ v $ " in the hash")
+> handler.hash_ref : x : 5 : (\v -> "sorry, I could not find " $ v $ " in the hash")
 sorry, I could not find 5 in the hash
 ```
 
 To make this change of behavior automatic, the lambda can be passed into a special hash constructor.
 ```
-def x := handler.make_hash : (lambda v := "sorry, I could not find " $ v $ " in the hash")
+def x := handler.make_hash : (\v -> "sorry, I could not find " $ v $ " in the hash")
 > hash_ref : x : 5
 sorry, I could not find 5 in the hash
 ```
@@ -899,7 +899,7 @@ The `read_line` keyword will read from standard input until a newline is reached
 ## Code Examples
 ```
 -- Find Factorial n
-def fact := lam int n :=
+def fact := \int n ->
     | n < 2 -> 1
     else n * (fact:(n - 1))//
     
@@ -909,7 +909,7 @@ def fact := lam int n :=
 --------------------------------
 
 -- yields larger number
-def max := lam int n1, int n2 :=
+def max := \int n1, int n2 ->
     if n1 > n2 then n1 else n2//
 
 -- prints 7
@@ -921,7 +921,7 @@ def max := lam int n1, int n2 :=
 --------------------------------
 
 -- Finds last element of list, or errors if list is null
-def get_last := lam list lst := 
+defun get_last (list lst) := 
     match lst 
     | () -> error {list "CONTRACT" | "List was empty."} 
     | h; -> h 
@@ -982,7 +982,7 @@ defun bn_height (types b_types n) :=
     match n
     | struct Leaf () -> 1 
     | struct Bn (_, left, right;) ->
-        1 + appl max ((bn_height:left), (bn_height:right);)
+        1 + {: max | bn_height:left | bn_height:right}
     end//
 
 -- prints 2

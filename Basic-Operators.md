@@ -124,7 +124,7 @@ Function application.
 lambda
 > f:3:4
 -1
-> (lambda x, y := x - y) : 3 : 4
+> (\x,y -> x - y) : 3 : 4
 -1 
 ```
 

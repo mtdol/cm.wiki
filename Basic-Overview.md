@@ -7,9 +7,9 @@ Substitute expr for any expression.
 All statements must end with the statement terminator `//`:
 ```
 -- Invalid
-let x := lam n := n + 1 in x:1
+let x := \n -> n + 1 in x:1
 -- Valid
-let x := lam n := n + 1 in x:1//
+let x := \n -> n + 1 in x:1//
 ```
 
 Comments occupy a single line and are written as `--`.

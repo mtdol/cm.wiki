@@ -33,7 +33,7 @@ _opdata:_ `7, prefix`
 `f : fun, lst : list`  
 Applies all of the arguments in _lst_ onto _f_.
 ```
-> appl (lambda x, y, z := x - y - z) {list 1|2|3}
+> appl (\x,y,z -> x - y - z) {list 1|2|3}
 -4
 ```  
 

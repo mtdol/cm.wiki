@@ -189,7 +189,7 @@ else true
 `match` is designed to pattern match results of computations, namely structs, values, and pairs.
 `match` uses cases in its body and is terminated with the `end` keyword:
 ```
-def get_str := lam int i :=
+def get_str := \int i ->
     match i
     | 0 -> "zero"
     | 1 -> "one"
@@ -430,7 +430,7 @@ examples:
 2
 > add1_if_odd:2
 CONTRACT: Received type "int" for var x but expected a value matching function odd?.
-> typedef S := ? a odd?, ? b (lambda x := not (odd?:x));
+> typedef S := ? a odd?, ? b (\x -> not (odd?:x));
 > struct S {list 1|2}
 (struct S (1, 2;))
 > struct S {list 2|3}

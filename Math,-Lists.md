@@ -51,6 +51,10 @@ _b1_ xor _b2_.
 `b : bool`  
 not _b_.  
 
+### `func.append` _xs_ _ys_ -> _list_  
+`xs : list, ys : list`  
+`xs ++ ys`  
+
 ### `add1` _n_ -> _int_ | _float_  
 `n : int | float`  
 _n_ + 1.  

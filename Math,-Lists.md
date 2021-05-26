@@ -53,7 +53,7 @@ not _b_.
 
 ### `func.append` _xs_ _ys_ -> _list_  
 `xs : list, ys : list`  
-_xs_ `++` _ys_  
+_xs_ `++` _ys_.  
 
 ### `add1` _n_ -> _int_ | _float_  
 `n : int | float`  

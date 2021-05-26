@@ -177,7 +177,7 @@ Every cond expr must end in an else clause that will be run if all other cases t
 
 The `cond` keyword is technically optional
 ```
-def odd? := lam int n :=
+def odd? := \int n ->
 | n % 2 = 0 -> false
 else true
 

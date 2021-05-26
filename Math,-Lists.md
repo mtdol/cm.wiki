@@ -6,7 +6,7 @@
 Yields `{list "int" | "float"}`.  
 Intended for use with `types`.  
 ```
-lambda types {number} x := pos?:x.
+\types {number} x -> pos?:x.
 ```
 
 ## Basics
@@ -201,7 +201,7 @@ Returns `true` if every element of _vs_ is of type `fun`, else `false`.
 
 ### `compose` _fs_ -> _fun_  
 `fs : fun list`  
-Turns `compose : {list f1|f2|...|fn}` into `lambda x := f1 : (f2 : (... : (fn : x)))`.  
+Turns `compose : {list f1|f2|...|fn}` into `\x -> f1 : (f2 : (... : (fn : x)))`.  
 ```
 > (compose : {list add1|add1}) : 3
 5
@@ -273,9 +273,9 @@ Returns a list of integers `[n1 n2)`
 Applies each _v_ in _vs_ to _f_ in order left to right, taking the result of `{: f | v | acc}`  
 as the next value of _acc_.    
 ```
-> {: foldl | lambda elem, acc := acc - elem | 0 | {list 1|2|3}}
+> {: foldl | \elem, acc -> acc - elem | 0 | {list 1|2|3}}
 -6
-> {: foldl | lambda elem, acc := elem + 1, acc | () | {list 1|2|3}}
+> {: foldl | \elem, acc -> elem + 1, acc | () | {list 1|2|3}}
 (4, 3, 2;)
 ```    
 
@@ -283,9 +283,9 @@ as the next value of _acc_.
 `f : (any, any -> any), acc : any, vs : list`  
 Similar to `foldl` except the elements in _vs_ are taken from right to left.   
 ```
-> {: foldr | lambda elem, acc := acc - elem | 0 | {list 1|2|3}}
+> {: foldr | \elem, acc -> acc - elem | 0 | {list 1|2|3}}
 -6
-> {: foldr | lambda elem, acc := elem + 1, acc | () | {list 1|2|3}}
+> {: foldr | \elem, acc -> elem + 1, acc | () | {list 1|2|3}}
 (2, 3, 4;)
 ```    
 

@@ -36,7 +36,18 @@ Logical xor.
 ### `$` _a1_ _a2_ -> _string_  
 _opdata:_ `2, infix`        
 `a1 : any, a2 : any`  
-String concatenation. Implicitly coerces both arguments into strings before appending.
+String concatenation. Implicitly coerces both arguments into strings before appending.  
+
+### `++` _a1_ _a2_ -> _list_  
+_opdata:_ `2, infix`        
+`a1 : list, a2 : list`  
+List concatenation.  
+```
+> {list 1} ++ {list 2|3}
+(1, 2, 3;)
+> {list 1|{list 2} ++ {list 3}} ++ {list {list 4}}
+(1, (2, 3;), (4;);)
+```
 
 ### `>` _a1_ _a2_ -> _bool_  
 _opdata:_ `3, infix`        

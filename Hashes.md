@@ -45,6 +45,10 @@ Overrides the hash constructor's handler.
 4
 ```
 
+### `hash_size` _h_ -> _int_  
+`h : hash`  
+Returns the number of mappings in the hash.  
+
 ### `hash_has_key?` _h_ _key_ -> _bool_  
 `h : hash, key : any`  
 Returns `true` if _key_ is a mapped key in _h_ else `false`.  

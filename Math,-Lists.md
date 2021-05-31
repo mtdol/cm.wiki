@@ -412,3 +412,11 @@ _f_ takes in any value and returns either an `int` or a `float`.
 > sort : char_to_int : (string_to_list:"fred")
 ("d", "e", "f", "r";)  
 ```
+
+### `shuffle` _vs_ -> _list_  
+`vs : list`  
+Returns a (pseudo) randomly shuffled version of _vs_.  
+
+### `sample` _n_ _vs_ -> _list_  
+`n : int, vs : list`  
+Returns _n_ items from _vs_ randomly sampled without replacement.  

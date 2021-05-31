@@ -29,3 +29,7 @@ Adds _v_ to _s_ and returns a new `Set` if _s_ is immutable else returns `void`.
 ### `set_remove` _s_ _v_ -> _(struct Set)_ | _void_  
 `s : struct Set, v : any`  
 Removes _v_ from _s_ and returns a new `Set` if _s_ is immutable else returns `void`.  
+
+### `set_size` _s_ -> _int_  
+`s : struct Set`  
+Returns the number of elements in _s_.  

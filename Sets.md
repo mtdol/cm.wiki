@@ -17,3 +17,11 @@ Constructs a mutable set.
 ### `set_to_list` _s_ -> _list_  
 `s : struct Set`  
 Returns a list of the elements of _s_ in any order.  
+
+### `set_member?` _s_ _v_ -> _bool_  
+`s : struct Set, v : any`  
+`true` if _v_ is a member of _s_ else `false`.  
+
+### `set_add` _s_ _v_ -> _(struct Set)_ | _void_  
+`s : struct Set, v : any`  
+Adds _v_ to _s_ and returns a new `Set` if _s_ is immutable else returns `void`.  

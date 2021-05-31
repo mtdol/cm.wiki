@@ -1,5 +1,9 @@
 # std.cm -> Sets
 
+### `typedef` _Set_ `:=` `{list h}`  
+`h : ? hash?`  
+Set type.  
+
 ### `make_set` () -> (_struct Set_)  
 Constructs a immutable set.  
 

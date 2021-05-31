@@ -13,3 +13,7 @@ Constructs a mutable set.
 ### `set_equal?` _s1_ _s2_ -> _bool_  
 `s1 : struct Set, s2 : struct Set`  
 `true` if both sets are same mutability and have the same elements else `false`.  
+
+### `set_to_list` _s_ -> _list_  
+`s : struct Set`  
+Returns a list of the elements of _s_ in any order.  

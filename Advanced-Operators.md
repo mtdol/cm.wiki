@@ -35,6 +35,8 @@ Applies all of the arguments in _lst_ onto _f_.
 ```
 > appl (\x,y,z -> x - y - z) {list 1|2|3}
 -4
+> appl (\() -> 3) {list}
+3
 ```  
 
 ### `var` _label_ -> _variable_  

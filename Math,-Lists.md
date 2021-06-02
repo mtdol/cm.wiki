@@ -217,10 +217,18 @@ Turns `compose : {list f1|f2|...|fn}` into `\x -> f1 : (f2 : (... : (fn : x)))`.
 ### `map` _f_ _vs_ -> _list_  
 `f : fun, vs : list`  
 Applies _f_ onto every element of _vs_.  
+```
+map : add1 : {list 1|2|3|4|5}
+(2, 3, 4, 5, 6;)
+```
 
 ### `filter` _f_ _vs_ -> _list_  
 `f : fun, vs : list`  
-Returns a list where only the elements when applied onto _f_ return `true`.    
+Returns a list where only the elements when applied onto _f_ return `true`.  
+```
+filter : odd? : {list 1|2|3|4|5}
+(1, 3, 5;)
+```
 
 ### `partition` _f_ _vs_ -> _list_  
 `f : fun, vs : list`  
@@ -249,7 +257,7 @@ Returns the minimum element when applied onto _f_.
 
 ### `reverse` _xs_ -> _list_  
 `xs : list`  
-Reverses the elements of _xs_.    
+Reverses the elements of _xs_.   
 
 ### `append` _lsts_ -> _list_  
 `lsts : list list`  

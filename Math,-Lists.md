@@ -222,6 +222,15 @@ Applies _f_ onto every element of _vs_.
 `f : fun, vs : list`  
 Returns a list where only the elements when applied onto _f_ return `true`.    
 
+### `partition` _f_ _vs_ -> _list_  
+`f : fun, vs : list`  
+Returns a list of 2 lists where the first one is where `f : v` is `true` and the other  
+where `f : v` is `false`.  
+```
+partition : odd? : {list 1|2|3|4|5}
+((1, 3, 5;), (2, 4;))
+```
+
 ### `max` _n1_ _n2_ -> _int_ | _float_  
 `type n1 = n2 : int | float`  
 Returns the maximum element.    

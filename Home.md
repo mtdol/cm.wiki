@@ -23,3 +23,5 @@ Welcome to the cm wiki!
 [Regex](https://github.com/mtdol/cm/wiki/Regex)
 
 [Standard Library](https://github.com/mtdol/cm/wiki/Standard-Library)
+
+[Testing Utility](https://github.com/mtdol/cm/wiki/Testing-Utility)

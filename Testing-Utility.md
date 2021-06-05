@@ -1,7 +1,19 @@
 # std_lib::testing.cm
 
+## Import
+
 ### `#:import` "std_lib::testing.cm"  
 import the testing utility
+
+## Running test files
+Use  
+```cm.rkt --test "file/directory" "file/directory" ...```   
+to run the testing utility on a set of given testing files.  
+
+Testing files should ideally end in `.test.cm` to differentiate them  
+from testable source code.   
+
+## Functions
 
 ### `main` _args_ -> _void_  
 `args : string list`  

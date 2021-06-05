@@ -3,6 +3,11 @@
 ### `#:import` "std_lib::testing.cm"  
 import the testing utility
 
+### `main` _args_ -> _void_  
+`args : string list`  
+Takes every `string` in _args_ and treats it as either a file or directory.  
+Recursively loads all `.cm` files in each file or directory, printing testing info as they are run.  
+
 ### `assert_equal` _elem1_ _elem2_ -> _bool_  
 `elem1 : any, elem2 : any`  
 Asserts that `elem1 == elem2`.  

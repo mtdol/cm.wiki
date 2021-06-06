@@ -14,3 +14,14 @@ Asks if _v_ is an array.
 `a : array`  
 Returns the length of _a_.  
 Equivalent to `length a`.  
+
+### `array_ref` _a_ _i_ -> _any_  
+`a : array, i : int`  
+Returns the element of _a_ at index _i_.  
+Raises a `CONTRACT` exception if _i_ is out of bounds.  
+Equivalent to `a::i` or  `index a i`.  
+
+### `array_set` _a_ _i_ _v_ -> _void_  
+`a : array, i : int, v : any`  
+Sets the _a_ at index _i_ to value _v_.  
+Raises a `CONTRACT` exception if _i_ is out of bounds.  

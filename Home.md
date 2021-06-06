@@ -20,6 +20,8 @@ Welcome to the cm wiki!
 
 [Sets](https://github.com/mtdol/cm/wiki/Sets)
 
+[Arrays](https://github.com/mtdol/cm/wiki/Arrays)
+
 [Regex](https://github.com/mtdol/cm/wiki/Regex)
 
 [Standard Library](https://github.com/mtdol/cm/wiki/Standard-Library)

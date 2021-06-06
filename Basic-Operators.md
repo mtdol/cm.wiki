@@ -237,5 +237,5 @@ Yields `true` if _a1_ is an eof, else `false`.
 
 ### `length` _v_ -> _int_  
 _opdata:_ `7, prefix`  
-`v : string | list`  
+`v : string | list | array`  
 Returns the length of v.  

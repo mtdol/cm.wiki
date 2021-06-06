@@ -25,3 +25,11 @@ Equivalent to `a::i` or  `index a i`.
 `a : array, i : int, v : any`  
 Sets the _a_ at index _i_ to value _v_.  
 Raises a `CONTRACT` exception if _i_ is out of bounds.  
+
+### `array_to_list` _a_ -> _list_  
+`a : array`  
+Returns an in order list of elements from _a_.  
+
+### `list_to_array` _vs_ -> _array_  
+`vs : list`  
+Creates and returns a reference to an in order array made with elements from _vs_.  

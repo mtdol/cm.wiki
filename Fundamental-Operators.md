@@ -24,14 +24,12 @@ Multiple lambdas can be chained together with `,`
 -6
 ```
 
-### `def` _guard_ _label_ `:=` _v_ -> any
-`guard : guard_expr, label : variable, v : any`  
-Creates a global binding from _label_ to _v_, as long as _v_ satisfies the _guard_.  
-If _label_ is already bound, then `def` creates a fresh binding.  
+### `def` _pattern_ `:=` _v_ -> any
+`pattern : match_expr, v : any`  
+Creates a global binding from the labels in pattern to the elements of _v_.   
+If a label is already bound, then `def` creates a fresh binding.  
 
 Returns the value of _v_.  
-
-The _guard_ is optional.   
 
 _Example:_  
 ```
@@ -45,12 +43,12 @@ _Example:_
 CONTRACT: Received type "int" for var z but expected float.
 ```
 
-Multiple labels can be chained together with `,`
+`def` may also match patterns:
 ```
-> def x,y,z := 2
+> def x,y,z := 2,3,4
 2
 > x,y,z
-(2, 2, 2)
+(2, 3, 4)
 ```
 
 The binding produced by `def` will be unique for each module that imports it;  
@@ -80,16 +78,16 @@ interfering with each other.
 2
 ```
 
-### `set` _guard_ _label_ `:=` _v_ -> any  
-`guard : guard_expr, label : variable, v : any`  
-Assigns a new value to _v_ without creating a new reference.  
+### `set` _pattern_ `:=` _v_ -> any  
+`pattern : match_expr, v : any`  
+Assigns a new value to the labels in the _pattern_ without creating a new reference.  
 
 This is useful if you want to change the value of a variable in another file  
 without destroying the reference in the current module-space.  
 
 Returns the value of _v_.  
 
-The _guard_ is optional.  
+`set` may match patterns.  
 
 _Example:_  
 ```
@@ -108,12 +106,15 @@ def v := 3//
 set v := 4//
 ```
 
-### `static` _guard_ _label_ `:=` _v_ -> any  
-`guard : guard_expr, label : variable, v : any`  
-Creates a sharable reference _label_ defined as _v_.  
+### `static` _pattern_ `:=` _v_ -> any  
+`pattern : match_expr, v : any`  
+Creates shared mutable references.  
 
-`static` will only define a _label_ once, afterwards  
-it will only return `void` when run.    
+`static` may match patterns.  
+
+`static` will only define a _label_ once; a label will not be remapped when a file is rerun.  
+
+`static` always returns `void` when run.  
 
 Files that import a static variable will get a reference to it and can  
 modify the reference using the `set` variable, causing changes that will persist  
@@ -140,16 +141,23 @@ when other modules access the variable.
 ```
 
 
-### `let` _guard_ _label_ `:=` _v_ in _e_ -> any  
-`guard : guard_expr, label : variable, v : any, e : expr`  
-Assigns _v_ to _label_ and uses it as a local variable to compute _e_.  
+### `let` _pattern_ `:=` _v_ in _e_ -> any  
+`pattern : match_expr, v : any, e : expr`  
+Matches patterns in _v_ and binds them to labels that are used as local variables  
+when computing _e_.    
 ```
 > let x := 3 in x + 1
 4
 ```
 
-### `param` _guard_ _label_ `:=` _v_ in _e_ -> any  
-`guard : guard_expr, label : variable, v : any, e : expr`  
+`let` may also match patterns:
+```
+> let {list x|y} := 1,2; in x - y
+-1
+```
+
+### `param` _pattern_ `:=` _v_ in _e_ -> any  
+`pattern : match_expr, v : any, e : expr`  
 Creates a parameter.  
 
 The difference between `param` and `let` is that the parameter will continue to apply,  
@@ -179,6 +187,12 @@ So the following examples yield:
 > def x := 4
 > param x := 2 in x
 4
+```
+
+also `param` may match patterns:
+```
+> param {list x|y} := 1,2; in x - y
+-1
 ```
 
 ### `get_param` _label_ -> any  

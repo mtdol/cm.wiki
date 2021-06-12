@@ -483,6 +483,18 @@ catch err with
     end
 ```
 
+Additionally, the `id` attribute of the error can be easily accessed with the `::` operator.  
+```
+try 
+    5.0 / 0.0 
+catch err with
+    match err::id
+    | "GENERIC" -> 1
+    | "CONTRACT" -> 2
+    | _ -> 3
+    end
+```
+
 ### Error keyword
 The function `error` can be used to throw an exception.
 The `error` function takes only a single argument representing the error message, while the  

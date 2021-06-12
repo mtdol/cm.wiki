@@ -1,5 +1,5 @@
 # Basics
-`cm` is a functional language with procedural characteristics.
+`cm` is a functional language with procedural elements.
 
 ## Language form
 Substitute expr for any expression.

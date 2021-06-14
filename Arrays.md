@@ -24,7 +24,7 @@ Equivalent to `a::i` or  `index a i`.
 ### `array_slice` _a_ _i1_ _i2_ -> _array_  
 `a : array, i1 : int, i2 : int`  
 Returns a sub-array of _a_ from `[i1 i2)`.  
-Raises a `CONTRACT` exception if `[i1 i2) is out of bounds.  
+Raises a `CONTRACT` exception if `[i1 i2)` is out of bounds.  
 Equivalent to `a::{list i1|i2}` or  `index a {list i1|i2}`.  
 
 ### `array_set` _a_ _i_ _v_ -> _void_  

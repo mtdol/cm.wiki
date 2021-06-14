@@ -2,17 +2,16 @@
 
 ### `index` _a1_ _a2_ -> _any_  
 _opdata:_ `7, prefix`  
-`a1 : string | list | hash | struct, a2 : any`  
+`a1 : string | list | hash | struct | array, a2 : any`  
 Indexes _a1_ with _a2_.  
 
 _a1_ can be either a string, list, hash, array, or struct:  
-1. If _a1_ is a string or list, then _a2_ must either be an integer
+1. If _a1_ is a string, list, or array then _a2_ must either be an integer
 representing an index,  
 or it must be a list of two indexes representing
 a slice of the list/string.  
-2. If _a1_ is an array, then _a1_ must be an int.  
-3. If _a1_ is a hash, then _a2_ is the key to the hash.  
-4. If _a1_ is a struct, then _a2_ is a variable representing a schema element of the struct.   
+2. If _a1_ is a hash, then _a2_ is the key to the hash.  
+3. If _a1_ is a struct, then _a2_ is a variable representing a schema element of the struct.   
 ```
 > index "abc" 1
 b

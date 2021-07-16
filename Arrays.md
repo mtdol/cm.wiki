@@ -39,3 +39,7 @@ Returns an in order list of elements from _a_.
 ### `list_to_array` _vs_ -> _array_  
 `vs : list`  
 Creates and returns a reference to an in order array made with elements from _vs_.  
+
+### `reverse_array` _a_ -> _void_  
+`a : array`  
+Reverses the elements in _a_ such that `a := [1,2,3] -> [3,2,1]`.  

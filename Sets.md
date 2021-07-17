@@ -49,3 +49,7 @@ Removes _v_ from _s_ and returns a new `Set` if _s_ is immutable else returns `v
 ### `set_size` _s_ -> _int_  
 `s : ? set?`  
 Returns the number of elements in _s_.  
+
+### `set_union` _s1_ _s2_ -> _(struct Set)_  
+`s1 : ? set?, s2 : ? set?`  
+Returns _s1_ \bigcap _s2_.  

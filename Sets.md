@@ -52,4 +52,4 @@ Returns the number of elements in _s_.
 
 ### `set_union` _s1_ _s2_ -> _(struct Set)_  
 `s1 : ? set?, s2 : ? set?`  
-Returns _s1_ \bigcap _s2_.  
+Returns the set union of _s1_ and _s2_.  

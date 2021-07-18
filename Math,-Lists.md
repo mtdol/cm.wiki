@@ -244,7 +244,7 @@ Returns a list of 2 lists where the first one is where `f : v` is `true` and the
 where `f : v` is `false`.  
 ```
 partition : odd? : {list 1|2|3|4|5}
-((1, 3, 5;), (2, 4;))
+((1, 3, 5;), (2, 4;);)
 ```
 
 ### `max` _n1_ _n2_ -> _int_ | _float_  

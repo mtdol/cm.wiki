@@ -39,6 +39,16 @@ Returns a list constructed of the given elements.
 (3, "cd";)
 ```
 
+### `listc{}` `{a|b|c}`  
+List comprehension.  
+`a` is the pattern to produce. `b` is the pattern to match. `c` is the list to draw from.  
+```
+> {listc x+1 | x | {list 1|2|3}}
+(2, 3, 4;)
+> {listc y,x | x,y | zip : {list 1|3|5} : {list 2|4|6}}
+((2, 1), (4, 3), (6, 5);)
+```
+
 ### `%{}` `{v|REST} | {v} | {}`  
 Code block.  
 Executes each given expression and then yields `void`.

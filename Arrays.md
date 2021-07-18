@@ -43,3 +43,13 @@ Creates and returns a reference to an in order array made with elements from _vs
 ### `reverse_array` _a_ -> _void_  
 `a : array`  
 Reverses the elements in _a_ such that `a := [1,2,3] -> [3,2,1]`.  
+
+### `array_map` _f_ _a_ -> _void_  
+`f : fun, a : array`  
+Applies _f_ onto _a_ in place.  
+```
+> def a := list_to_array : {list 1|2|3}
+> array_map : add1 : a
+> array_to_list : a
+(2, 3, 4;)
+```

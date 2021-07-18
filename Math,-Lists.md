@@ -230,6 +230,14 @@ filter : odd? : {list 1|2|3|4|5}
 (1, 3, 5;)
 ```
 
+### `zip` _xs_ _ys_ -> _list_  
+`xs : list, ys : list`  
+(x1, x2, x3, ...;), (y1, y2, y3, ...;) -> ((x1, y1), (x2, y2), (x3, y3), ...;)  
+```
+zip : {list 1|3} : {list 2|4}
+((1, 2), (3, 4);)
+```
+
 ### `partition` _f_ _vs_ -> _list_  
 `f : fun, vs : list`  
 Returns a list of 2 lists where the first one is where `f : v` is `true` and the other  
